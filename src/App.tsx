@@ -31,8 +31,8 @@ function App() {
         }}
       >
         <Routes>
-          <Route 
-            path='/' 
+          <Route
+            path='/'
             element={
               <>
                 {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
@@ -42,7 +42,7 @@ function App() {
                   </Layout>
                 )}
               </>
-            } 
+            }
           />
           <Route path='/app' element={<HUInspectorPage />} />
         </Routes>

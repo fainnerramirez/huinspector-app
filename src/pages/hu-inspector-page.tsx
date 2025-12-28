@@ -59,7 +59,6 @@ export default function HUInspectorPage() {
                     <TextAnimate
                         animation='scaleUp'
                         duration={0.6}
-                        by="word"
                         className={cn("text-3xl md:text-5xl font-medium mb-8 text-center")}
                     >
                         ¿Qué HU analizamos hoy?
