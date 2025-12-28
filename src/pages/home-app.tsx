@@ -17,7 +17,7 @@ export default function HomeApp({ startAnimations = false }: HomeAppProps) {
     }
 
     return (
-        <div className={cn("w-full max-w-5xl px-4 py-8 mx-auto flex flex-col gap-8")}>
+        <div className={cn("w-full max-w-5xl px-4 py-8 mx-auto flex flex-col gap-2")}>
             <div className={cn("animate-in fade-in zoom-in duration-700")}>
                 <Badge variant="outline" className={cn("px-4 py-1 text-sm")}>
                     🎉 Por Avianca Evolutivos Team
@@ -55,7 +55,8 @@ export default function HomeApp({ startAnimations = false }: HomeAppProps) {
                             Comenzar
                             <ArrowRight />
                         </Button>
-                    </AnimateIcon></Link>
+                    </AnimateIcon>
+                </Link>
             </div>
             <div className={cn("mt-8 animate-in fade-in slide-in-from-bottom duration-1000")}>
                 <CardHome />

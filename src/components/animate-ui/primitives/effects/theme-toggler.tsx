@@ -77,6 +77,13 @@ function ThemeToggler({
     }
   }, [theme, resolvedTheme, preview]);
 
+  React.useEffect(() => {
+    setCurrent({
+      effective: theme,
+      resolved: resolvedTheme,
+    });
+  }, [theme, resolvedTheme]);
+
   const [fromClip, toClip] = getClipKeyframes(direction);
 
   const toggleTheme = React.useCallback(
@@ -140,9 +147,6 @@ function ThemeToggler({
 }
 
 export {
-  ThemeToggler,
-  type ThemeTogglerProps,
-  type ThemeSelection,
-  type Resolved,
-  type Direction,
+    ThemeToggler, type Direction, type Resolved, type ThemeSelection, type ThemeTogglerProps
 };
+
