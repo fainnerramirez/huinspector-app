@@ -1,8 +1,8 @@
+import { ThemeTogglerButton } from "@/components/animate-ui/components/buttons/theme-toggler"
 import { HuInspectorLogo } from "@/components/icons/hu-inspector-logo"
 import { cn } from "@/lib/utils"
 import { Space } from "antd"
 import { Link } from "react-router-dom"
-import { ThemeTogglerButton } from "../components/animate-ui/components/buttons/theme-toggler"
 
 export default function Navbar() {
     return (

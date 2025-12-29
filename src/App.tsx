@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { SplashScreen } from './components/animations/splash-screen';
 import { Layout } from './layout/layout';
+import LayoutSidebar from './layout/layout-sidebar';
 import HUInspectorPage from './pages/hu-inspector-page';
 
 function App() {
@@ -44,7 +45,13 @@ function App() {
               </>
             }
           />
-          <Route path='/app' element={<HUInspectorPage />} />
+          <Route
+            path='/app'
+            element={
+              <LayoutSidebar>
+                <HUInspectorPage />
+              </LayoutSidebar>
+            } />
         </Routes>
       </ConfigProvider>
     </BrowserRouter>

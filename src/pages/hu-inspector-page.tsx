@@ -53,7 +53,7 @@ export default function HUInspectorPage() {
     }, [analysisData, currentProgressIndex, isAnalyzing]);
 
     return (
-        <div className="w-full mx-auto">
+        <div className="w-full h-full flex flex-col items-center justify-center px-4 max-w-4xl mx-auto">
             {!isAnalyzing && !showResults && (
                 <React.Fragment>
                     <TextAnimate
@@ -61,7 +61,7 @@ export default function HUInspectorPage() {
                         duration={0.6}
                         className={cn("text-3xl md:text-5xl font-medium mb-8 text-center")}
                     >
-                        ¿Qué HU analizamos hoy?
+                        ¿Qué HU deseas analizar hoy?
                     </TextAnimate>
                     <div className="animate-in fade-in duration-700 w-full">
                         <TextareaInput
