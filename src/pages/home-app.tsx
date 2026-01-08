@@ -30,11 +30,11 @@ export default function HomeApp({ startAnimations = false }: HomeAppProps) {
                 className={cn("text-3xl md:text-5xl font-bold mb-1 md:mb-4 text-center")}>
                 Menos vacíos. Menos bugs. Mejores historias
             </TextAnimate>
-            <p className={cn("text-md md:text-xl max-w-5xl md:max-w-3xl m-auto text-gray-500 text-center animate-in fade-in zoom-in duration-700 delay-300")}>
+            <p className={cn("text-md md:text-xl max-w-5xl md:max-w-3xl m-auto text-gray-500 text-center animate-in fade-in zoom-in duration-700")}>
                 Agente de IA que analiza Historias de Usuario para detectar vacíos, ambigüedades
                 y riesgos técnicos antes del desarrollo.
             </p>
-            <div className={cn("w-full md:flex md:justify-center mt-4 animate-in fade-in zoom-in duration-700 delay-500")}>
+            <div className={cn("w-full md:flex md:justify-center mt-4 animate-in fade-in zoom-in duration-700")}>
                 <Link to="/app">
                     <AnimateIcon
                         animateOnHover

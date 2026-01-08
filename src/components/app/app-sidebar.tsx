@@ -107,17 +107,17 @@ export function AppSidebar() {
             <HuInspectorLogo size={32} className="shrink-0" />
             <div className="flex flex-col">
               <h2 className="font-bold text-lg">HuInspector</h2>
-              <span className="text-xs text-muted-foreground">Avianca</span>
+              <span className="text-xs text-muted-foreground">Avianca Evolutivos</span>
             </div>
           </div>
         </div>
 
         <div className="flex-1 overflow-auto px-2 py-4">
-          <div className="px-2 mb-4 flex flex-col gap-2">
+          <div className="px-2 mb-4 flex flex-col gap-1">
             <Button
               onClick={undefined}
-              className="w-full justify-start gap-2"
-              variant="ghost"
+              className="w-full justify-start gap-2 cursor-pointer"
+              variant="default"
             >
               <AnimateIcon animateOnHover className="h-4 w-4">
                 <Plus />
@@ -126,8 +126,8 @@ export function AppSidebar() {
             </Button>
             <Button
               onClick={undefined}
-              className="w-full justify-start gap-2"
-              variant="ghost"
+              className="w-full justify-start gap-2 cursor-pointer"
+              variant="outline"
             >
               <AnimateIcon animateOnHover className="h-4 w-4">
                 <Search />
@@ -136,8 +136,8 @@ export function AppSidebar() {
             </Button>
             <Button
               onClick={undefined}
-              className="w-full justify-start gap-2"
-              variant="ghost"
+              className="w-full justify-start gap-2 cursor-pointer"
+              variant="outline"
             >
               <AnimateIcon animateOnHover className="h-4 w-4">
                 <Route />
@@ -213,7 +213,7 @@ export function AppSidebar() {
 
         <div className="border-t px-4 py-3">
           <p className="text-xs text-muted-foreground text-center">
-            &copy; 2025 Avianca Evolutivos
+            &copy; {new Date().getFullYear()} Avianca Evolutivos
           </p>
         </div>
       </aside>
