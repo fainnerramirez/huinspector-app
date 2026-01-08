@@ -50,7 +50,9 @@ export default function HomeApp({ startAnimations = false }: HomeAppProps) {
                                 dark:!bg-white 
                                 dark:!text-black 
                                 dark:hover:!bg-gray-200
-                                hover:scale-105 transition-transform`)
+                                hover:scale-105 transition-transform
+                                cursor-pointer
+                                    `)
                             }
                         >
                             Comenzar

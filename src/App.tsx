@@ -3,6 +3,7 @@ import './App.css';
 import HomeApp from './pages/home-app';
 //@ts-ignore
 import '@fontsource-variable/outfit';
+import { ThemeProvider } from 'next-themes';
 import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { SplashScreen } from './components/animations/splash-screen';
@@ -23,15 +24,16 @@ function App() {
   };
 
   return (
-    <BrowserRouter>
-      <ConfigProvider
-        theme={{
-          token: {
-            fontFamily: '"Outfit Variable", sans-serif'
-          }
-        }}
-      >
-        <Routes>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+      <BrowserRouter>
+        <ConfigProvider
+          theme={{
+            token: {
+              fontFamily: '"Outfit Variable", sans-serif'
+            }
+          }}
+        >
+          <Routes>
           <Route
             path='/'
             element={
@@ -52,9 +54,10 @@ function App() {
                 <HUInspectorPage />
               </LayoutSidebar>
             } />
-        </Routes>
-      </ConfigProvider>
-    </BrowserRouter>
+          </Routes>
+        </ConfigProvider>
+      </BrowserRouter>
+    </ThemeProvider>
   )
 }
 
