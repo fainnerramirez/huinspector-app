@@ -18,7 +18,7 @@ export default function HomeApp({ startAnimations = false }: HomeAppProps) {
 
     return (
         <div className={cn("w-full max-w-5xl px-4 py-8 mx-auto flex flex-col gap-2")}>
-            <div className={cn("animate-in fade-in zoom-in duration-700")}>
+            <div className={cn("flex justify-center animate-in fade-in zoom-in duration-700")}>
                 <Badge variant="outline" className={cn("px-4 py-1 text-sm")}>
                     🎉 Por Avianca Evolutivos Team
                 </Badge>
