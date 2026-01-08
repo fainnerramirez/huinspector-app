@@ -1,5 +1,5 @@
 import { HUAnalysisSchema } from '@/schemas/huinspect.schema';
-import { getSystemPrompt, MODEL } from '@/utils/constants';
+import { AGENT_NAME, getSystemPrompt, INSTRUCTIONS_MODEL, MODEL } from '@/utils/constants';
 import { Agent, run, setDefaultOpenAIClient } from '@openai/agents';
 import OpenAI from "openai";
 import type z from 'zod';
@@ -12,23 +12,22 @@ export class HUInspectorRepository {
     private static agent: Agent<unknown, typeof HUAnalysisSchema> | null = null;
 
     private static initialize() {
-        if (!this.apiKey) {
+
+        if (!this.apiKey || this.apiKey.trim() === '') {
             console.error('❌ API Key no encontrada. Asegúrate de tener VITE_API_KEY_OPENAI en tu archivo .env y reinicia el servidor.');
             throw new Error('API Key no configurada');
         }
+
         if (!this.openAi) {
-            this.openAi = new OpenAI({
-                apiKey: this.apiKey,
-                dangerouslyAllowBrowser: true
-            });
+            const config = { apiKey: this.apiKey, dangerouslyAllowBrowser: true };
+            this.openAi = new OpenAI(config);
             setDefaultOpenAIClient(this.openAi);
         }
 
         if (!this.agent) {
             this.agent = new Agent({
-                name: 'HU Inspector Assistant',
-                instructions: `Eres un experto analista de Historias de Usuario (HU) en metodologías ágiles.
-                               Tu tarea es analizar HU y detectar problemas de calidad, claridad y completitud.`,
+                name: AGENT_NAME,
+                instructions: INSTRUCTIONS_MODEL,
                 model: MODEL,
                 outputType: HUAnalysisSchema
             });

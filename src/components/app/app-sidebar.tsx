@@ -42,15 +42,15 @@ export function AppSidebar() {
   const [editingHU, setEditingHU] = useState<HUItem | null>(null)
   const [newName, setNewName] = useState("")
 
-  const handleNewHU = () => {
-    const newHU: HUItem = {
-      id: Date.now().toString(),
-      name: `HU-${Math.floor(Math.random() * 100000)} - Nueva Análisis`,
-      timestamp: new Date()
-    }
-    setHuHistory([newHU, ...huHistory])
-    setSelectedHU(newHU.id)
-  }
+  // const handleNewHU = () => {
+  //   const newHU: HUItem = {
+  //     id: Date.now().toString(),
+  //     name: `HU-${Math.floor(Math.random() * 100000)} - Nueva Análisis`,
+  //     timestamp: new Date()
+  //   }
+  //   setHuHistory([newHU, ...huHistory])
+  //   setSelectedHU(newHU.id)
+  // }
 
   const handleRename = (hu: HUItem) => {
     setEditingHU(hu)
@@ -122,7 +122,7 @@ export function AppSidebar() {
               <AnimateIcon animateOnHover className="h-4 w-4">
                 <Plus />
               </AnimateIcon>
-              Nueva Chat
+              Nuevo Chat
             </Button>
             <Button
               onClick={undefined}

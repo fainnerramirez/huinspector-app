@@ -44,8 +44,9 @@ export default function HomeApp({ startAnimations = false }: HomeAppProps) {
                             size="lg"
                             className={
                                 cn(`w-full md:w-auto
-                                !bg-black 
-                                !text-white hover:!bg-gray-900
+                                !bg-black
+                                !text-white 
+                                hover:!bg-gray-900
                                 dark:!bg-white 
                                 dark:!text-black 
                                 dark:hover:!bg-gray-200
