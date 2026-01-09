@@ -1,8 +1,8 @@
 import TextareaInput from "@/components/app/textarea-input";
 import { TextAnimate } from "@/components/ui/text-animate";
 import { cn } from "@/lib/utils";
-import { HUInspectorService } from "@/service/huInspector.service";
 import React, { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 type AnalysisResult = {
     progress: string[];
@@ -13,22 +13,24 @@ type AnalysisResult = {
     recommendations: string[];
 };
 
-export default function HUInspectorPage() {
+export default function ChatPage() {
     const [isAnalyzing, setIsAnalyzing] = useState(false);
     const [currentProgressIndex, setCurrentProgressIndex] = useState(0);
     const [showResults, setShowResults] = useState(false);
     const [analysisData, setAnalysisData] = useState<AnalysisResult | null>(null);
 
     const handleAnalyzeHU = async (huContent: string) => {
+
         try {
+
             setIsAnalyzing(true);
             setShowResults(false);
             setCurrentProgressIndex(0);
             setAnalysisData(null);
-
-            const result = await HUInspectorService.analyzeHU(huContent);
-            console.log("HU Analysis Result:", result);
-            setAnalysisData(result);
+            //const result = await HUInspectorService.analyzeHU(huContent);
+            console.log("Analyzing HU...", huContent);
+            // setAnalysisData(result);
+            toast.info("Funcionalidad en construcción...");
         } catch (error) {
             console.error("Error analyzing HU:", error);
             setIsAnalyzing(false);
@@ -54,23 +56,21 @@ export default function HUInspectorPage() {
 
     return (
         <div className="w-full h-full flex flex-col items-center justify-center px-4 max-w-4xl mx-auto">
-            {!isAnalyzing && !showResults && (
-                <React.Fragment>
-                    <TextAnimate
-                        animation='scaleUp'
-                        duration={0.6}
-                        className={cn("text-3xl md:text-5xl font-medium mb-8 text-center")}
-                    >
-                        ¿Qué HU deseas analizar hoy?
-                    </TextAnimate>
-                    <div className="animate-in fade-in duration-700 w-full">
-                        <TextareaInput
-                            onSubmit={handleAnalyzeHU}
-                            disabled={isAnalyzing}
-                        />
-                    </div>
-                </React.Fragment>
-            )}
+            <React.Fragment>
+                <TextAnimate
+                    animation='scaleUp'
+                    duration={0.6}
+                    className={cn("text-3xl md:text-5xl font-medium mb-8 text-center")}
+                >
+                    ¿Qué HU deseas analizar hoy?
+                </TextAnimate>
+                <div className="animate-in fade-in duration-700 w-full">
+                    <TextareaInput
+                        onSubmit={handleAnalyzeHU}
+                        disabled={isAnalyzing}
+                    />
+                </div>
+            </React.Fragment>
         </div>
     );
 }

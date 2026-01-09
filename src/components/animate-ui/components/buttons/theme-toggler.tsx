@@ -53,6 +53,7 @@ function ThemeTogglerButton({
   className,
   ...props
 }: ThemeTogglerButtonProps) {
+
   const { theme, resolvedTheme, setTheme } = useTheme();
 
   return (

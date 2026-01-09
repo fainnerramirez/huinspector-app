@@ -7,11 +7,13 @@ import { ThemeProvider } from 'next-themes';
 import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { SplashScreen } from './components/animations/splash-screen';
+import { Toaster } from './components/ui/sonner';
 import { Layout } from './layout/layout';
 import LayoutSidebar from './layout/layout-sidebar';
-import HUInspectorPage from './pages/hu-inspector-page';
+import HUInspectorPage from './pages/chat-page';
 
 function App() {
+
   const [showSplash, setShowSplash] = useState(true);
   const [startAnimations, setStartAnimations] = useState(false);
 
@@ -34,29 +36,30 @@ function App() {
           }}
         >
           <Routes>
-          <Route
-            path='/'
-            element={
-              <>
-                {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
-                {!showSplash && (
-                  <Layout>
-                    <HomeApp startAnimations={startAnimations} />
-                  </Layout>
-                )}
-              </>
-            }
-          />
-          <Route
-            path='/app'
-            element={
-              <LayoutSidebar>
-                <HUInspectorPage />
-              </LayoutSidebar>
-            } />
+            <Route
+              path='/'
+              element={
+                <>
+                  {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
+                  {!showSplash && (
+                    <Layout>
+                      <HomeApp startAnimations={startAnimations} />
+                    </Layout>
+                  )}
+                </>
+              }
+            />
+            <Route
+              path='/app'
+              element={
+                <LayoutSidebar>
+                  <HUInspectorPage />
+                </LayoutSidebar>
+              } />
           </Routes>
         </ConfigProvider>
       </BrowserRouter>
+      <Toaster />
     </ThemeProvider>
   )
 }

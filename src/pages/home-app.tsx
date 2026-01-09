@@ -25,7 +25,7 @@ export default function HomeApp({ startAnimations = false }: HomeAppProps) {
             </div>
             <TextAnimate
                 animation='blurInUp'
-                duration={0.6}
+                duration={1}
                 by="word"
                 className={cn("text-3xl md:text-5xl font-bold mb-1 md:mb-4 text-center")}>
                 Menos vacíos. Menos bugs. Mejores historias

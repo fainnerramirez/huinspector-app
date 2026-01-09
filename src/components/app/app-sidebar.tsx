@@ -31,26 +31,13 @@ interface HUItem {
 }
 
 export function AppSidebar() {
-  const [huHistory, setHuHistory] = useState<HUItem[]>([
-    { id: "1", name: "HU-12345 - Login Feature", timestamp: new Date(2025, 11, 28, 10, 30) },
-    { id: "2", name: "HU-12346 - Payment Gateway", timestamp: new Date(2025, 11, 27, 15, 45) },
-    { id: "3", name: "HU-12347 - User Dashboard", timestamp: new Date(2025, 11, 26, 9, 20) },
-  ])
+
+  const [huHistory, setHuHistory] = useState<HUItem[]>([])
   const [selectedHU, setSelectedHU] = useState<string | null>("1")
   const [renameDialogOpen, setRenameDialogOpen] = useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
   const [editingHU, setEditingHU] = useState<HUItem | null>(null)
   const [newName, setNewName] = useState("")
-
-  // const handleNewHU = () => {
-  //   const newHU: HUItem = {
-  //     id: Date.now().toString(),
-  //     name: `HU-${Math.floor(Math.random() * 100000)} - Nueva Análisis`,
-  //     timestamp: new Date()
-  //   }
-  //   setHuHistory([newHU, ...huHistory])
-  //   setSelectedHU(newHU.id)
-  // }
 
   const handleRename = (hu: HUItem) => {
     setEditingHU(hu)
