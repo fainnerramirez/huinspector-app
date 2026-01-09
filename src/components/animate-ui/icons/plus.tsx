@@ -1,12 +1,9 @@
-'use client';
-
-import * as React from 'react';
 import { motion, type Variants } from 'motion/react';
 
 import {
   getVariants,
-  useAnimateIconContext,
   IconWrapper,
+  useAnimateIconContext,
   type IconProps,
 } from '@/components/animate-ui/icons/icon';
 
@@ -121,7 +118,6 @@ function Plus(props: PlusProps) {
 export {
   animations,
   Plus,
-  Plus as PlusIcon,
-  type PlusProps,
-  type PlusProps as PlusIconProps,
+  Plus as PlusIcon, type PlusProps as PlusIconProps, type PlusProps
 };
+

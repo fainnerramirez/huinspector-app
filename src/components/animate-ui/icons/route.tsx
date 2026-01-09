@@ -1,12 +1,9 @@
-'use client';
-
-import * as React from 'react';
 import { motion, type Variants } from 'motion/react';
 
 import {
   getVariants,
-  useAnimateIconContext,
   IconWrapper,
+  useAnimateIconContext,
   type IconProps,
 } from '@/components/animate-ui/icons/icon';
 
@@ -107,7 +104,6 @@ function Route(props: RouteProps) {
 export {
   animations,
   Route,
-  Route as RouteIcon,
-  type RouteProps,
-  type RouteProps as RouteIconProps,
+  Route as RouteIcon, type RouteProps as RouteIconProps, type RouteProps
 };
+

@@ -16,7 +16,7 @@ type AnalysisResult = {
 export default function ChatPage() {
     const [isAnalyzing, setIsAnalyzing] = useState(false);
     const [currentProgressIndex, setCurrentProgressIndex] = useState(0);
-    const [showResults, setShowResults] = useState(false);
+    const [, setShowResults] = useState(false);
     const [analysisData, setAnalysisData] = useState<AnalysisResult | null>(null);
 
     const handleAnalyzeHU = async (huContent: string) => {

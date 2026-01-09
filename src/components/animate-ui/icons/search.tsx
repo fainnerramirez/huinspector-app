@@ -1,12 +1,9 @@
-'use client';
-
-import * as React from 'react';
 import { motion, type Variants } from 'motion/react';
 
 import {
   getVariants,
-  useAnimateIconContext,
   IconWrapper,
+  useAnimateIconContext,
   type IconProps,
 } from '@/components/animate-ui/icons/icon';
 
@@ -89,7 +86,6 @@ function Search(props: SearchProps) {
 export {
   animations,
   Search,
-  Search as SearchIcon,
-  type SearchProps,
-  type SearchProps as SearchIconProps,
+  Search as SearchIcon, type SearchProps as SearchIconProps, type SearchProps
 };
+
