@@ -82,7 +82,7 @@ export default function CardHome() {
                     key={index}
                     className={cn(
                         "hover:shadow-lg transition-all duration-300 hover:-translate-y-1",
-                        "animate-in zoom-in duration-700",
+                        "animate-in zoom-in duration-500",
                         "border-2"
                     )}
                     style={{ animationDelay: `${index * 150}ms` }}

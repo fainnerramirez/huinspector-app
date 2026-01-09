@@ -46,13 +46,14 @@ type ThemeTogglerButtonProps = React.ComponentProps<'button'> &
 function ThemeTogglerButton({
   variant = 'default',
   size = 'default',
-  modes = ['light', 'dark', 'system'],
+  modes = ['light', 'dark'],
   direction = 'ltr',
   onImmediateChange,
   onClick,
   className,
   ...props
 }: ThemeTogglerButtonProps) {
+
   const { theme, resolvedTheme, setTheme } = useTheme();
 
   return (
@@ -66,7 +67,7 @@ function ThemeTogglerButton({
       {({ effective, resolved, toggleTheme }) => (
         <button
           data-slot="theme-toggler-button"
-          className={cn(buttonVariants({ variant, size, className }), "!bg-black !text-white dark:!bg-white dark:!text-black")}
+          className={cn(buttonVariants({ variant, size, className }), "!bg-black !text-white dark:!bg-white dark:!text-black cursor-pointer")}
           onClick={(e) => {
             onClick?.(e);
             toggleTheme(getNextTheme(effective, modes));
