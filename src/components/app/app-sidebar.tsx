@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { Clock, MoreVertical, Pencil, Trash2 } from "lucide-react"
 import { useState } from "react"
+import { Link } from "react-router-dom"
 import { AnimateIcon } from "../animate-ui/icons/icon"
 import { Plus } from "../animate-ui/icons/plus"
 import { Route } from "../animate-ui/icons/route"
@@ -93,8 +94,9 @@ export function AppSidebar() {
           <div className="flex items-center gap-2">
             <HuInspectorLogo size={32} className="shrink-0" />
             <div className="flex flex-col">
-              <h2 className="font-bold text-lg">HuInspector</h2>
-              <span className="text-xs text-muted-foreground">Avianca Evolutivos</span>
+              <Link to="/" className="flex flex-col gap-0">
+                <h2 className="font-bold text-lg text-black">HuInspector</h2>
+                <span className="text-xs text-muted-foreground">Avianca Evolutivos</span></Link>
             </div>
           </div>
         </div>

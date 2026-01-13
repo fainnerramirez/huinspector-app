@@ -1,7 +1,6 @@
-import TextareaInput from "@/components/app/textarea-input";
-import { TextAnimate } from "@/components/ui/text-animate";
-import { cn } from "@/lib/utils";
-import React, { useEffect, useState } from "react";
+import WelcomeChat from "@/components/chat/welcome-chat";
+import { useHuStore } from "@/store/huinspector-store";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 type AnalysisResult = {
@@ -18,6 +17,7 @@ export default function ChatPage() {
     const [currentProgressIndex, setCurrentProgressIndex] = useState(0);
     const [, setShowResults] = useState(false);
     const [analysisData, setAnalysisData] = useState<AnalysisResult | null>(null);
+    const { huState, setHUState } = useHuStore();
 
     const handleAnalyzeHU = async (huContent: string) => {
 
@@ -56,21 +56,15 @@ export default function ChatPage() {
 
     return (
         <div className="w-full h-full flex flex-col items-center justify-center px-4 max-w-4xl mx-auto">
-            <React.Fragment>
-                <TextAnimate
-                    animation='scaleUp'
-                    duration={0.6}
-                    className={cn("text-3xl md:text-5xl font-medium mb-8 text-center")}
-                >
-                    ¿Qué HU deseas analizar hoy?
-                </TextAnimate>
-                <div className="animate-in fade-in duration-700 w-full">
-                    <TextareaInput
-                        onSubmit={handleAnalyzeHU}
-                        disabled={isAnalyzing}
-                    />
-                </div>
-            </React.Fragment>
+            {
+                huState === "Loading" ? (
+                    <>
+    
+                    </>
+                ) : (
+                    <WelcomeChat onSubmit={handleAnalyzeHU} />
+                )
+            }
         </div>
     );
 }
