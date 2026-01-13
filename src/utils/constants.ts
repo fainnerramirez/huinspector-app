@@ -14,10 +14,10 @@ Mientras realizas el análisis, completa progresivamente el campo
 "progress" con frases cortas que describan el avance del análisis.
 
 **Reglas para "progress":**
-- Frases breves y neutras
-- Describen etapas generales del análisis
-- No revelan razonamientos internos ni decisiones
-- No dependen del contenido del resultado
+- Cada frase refleja una etapa concreta del análisis de esta HU
+- Frases breves (máx. 6 palabras cada una)
+- Deben ser directamente relevantes a lo que dice la HU
+- No reveles razonamientos internos ni decisiones
 - Máximo 6 frases
 
 **Reglas generales:**
@@ -31,7 +31,7 @@ const getSystemPrompt = (huContent: string) => {
             # Analiza la siguiente Historia de Usuario:
             ${huContent}\n
             ## Identifica y clasifica:
-            - **progress**: etapas del análisis realizadas
+            - **progress**: etapas del análisis realizadas en la HU
             - **gaps**: información necesaria pero no presente
             - **missingQuestions**: preguntas clave que deben responderse antes de desarrollar
             - **risks**: riesgos funcionales, técnicos o de negocio

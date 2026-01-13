@@ -1,4 +1,6 @@
+import PreviewMessageState from "@/components/chat/PreviewStateHU";
 import WelcomeChat from "@/components/chat/welcome-chat";
+import { HUInspectorService } from "@/service/huInspector.service";
 import { useHuStore } from "@/store/huinspector-store";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -23,17 +25,23 @@ export default function ChatPage() {
 
         try {
 
-            setIsAnalyzing(true);
-            setShowResults(false);
-            setCurrentProgressIndex(0);
-            setAnalysisData(null);
-            //const result = await HUInspectorService.analyzeHU(huContent);
+            // setIsAnalyzing(true);
+            // setShowResults(false);
+            // setCurrentProgressIndex(0);
+            // setAnalysisData(null);
+            setHUState("Loading")
+            const result = await HUInspectorService.analyzeHU(huContent);
             console.log("Analyzing HU...", huContent);
-            // setAnalysisData(result);
+            console.log("result analysis: ", result.progress);
+            setAnalysisData(result);
+            setTimeout(() => {
+                setHUState("Success");
+            }, 20000);
             toast.info("Funcionalidad en construcción...");
         } catch (error) {
             console.error("Error analyzing HU:", error);
-            setIsAnalyzing(false);
+            // setIsAnalyzing(false);
+            setHUState("Error");
         }
     };
 
@@ -57,12 +65,24 @@ export default function ChatPage() {
     return (
         <div className="w-full h-full flex flex-col items-center justify-center px-4 max-w-4xl mx-auto">
             {
-                huState === "Loading" ? (
-                    <>
-    
-                    </>
-                ) : (
+                huState === "Idle" && (
                     <WelcomeChat onSubmit={handleAnalyzeHU} />
+                )
+            }
+
+            {
+                huState === "Loading" && (
+                    <PreviewMessageState
+                        messageState={analysisData?.progress ?? ["Analizando HU..."]}
+                    />
+                )
+            }
+
+            {
+                huState === "Error" && (
+                    <div className="text-xl flex justify-center items-center text-red-200 p-4">
+                        <h3 className="text-red-600">Upps! Ha ocurrido un error</h3>
+                    </div>
                 )
             }
         </div>

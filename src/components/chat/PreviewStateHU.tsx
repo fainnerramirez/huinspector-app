@@ -1,13 +1,39 @@
-import React from "react";
+import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
+import { TextAnimateHU } from "../ui/text-animate-hu";
 
 interface PreviewMessageStateProps {
-    messageState: string[]        
+    messageState: string[];
 }
 
-export default function PreviewMessageState({messageState}: PreviewMessageStateProps) {
+export default function PreviewMessageState({
+    messageState,
+}: PreviewMessageStateProps) {
+
+    const [index, setIndex] = useState(0);
+
+    useEffect(() => {
+
+        if (messageState.length === 0) return;
+
+        const interval = setInterval(() => {
+            setIndex((prev) => (prev + 1) % messageState.length);
+        }, 3000);
+
+        return () => clearInterval(interval);
+    }, [messageState]);
+
     return (
-        <React.Fragment>
-            
-        </React.Fragment>
-    )
+        <div className={cn("w-full max-w-3xl mx-auto flex justify-center px-4 wrap-break-words")}>
+            <TextAnimateHU
+                key={index}
+                animation="slideUp"
+                duration={5}
+                by="text"
+                className={cn("text-2xl md:text-5xl font-bold text-center")}
+            >
+                {messageState[index]}
+            </TextAnimateHU>
+        </div>
+    );
 }
