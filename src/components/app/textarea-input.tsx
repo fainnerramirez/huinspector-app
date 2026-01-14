@@ -31,10 +31,10 @@ export default function TextareaInput({
     };
 
     return (
-        <Card className=" w-full max-w-xl mx-auto p-0 bg-transparent gap-1 rounded-4xl shadow-md border border-gray-300">
+        <Card className=" w-full max-w-xl mx-auto p-0 bg-transparent gap-1 rounded-4xl shadow-lg border border-gray-300">
             <div className="p-1 m-0">
                 <TextArea
-                    className={cn("rounded-t-4xl!")}
+                    className={cn("rounded-t-4xl! dark:bg-black! dark:text-white!")}
                     value={value}
                     onChange={(e) => setValue(e.target.value)}
                     onKeyDown={handleKeyDown}
@@ -45,7 +45,7 @@ export default function TextareaInput({
                         border: "none",
                         boxShadow: "none",
                         width: "100%",
-                        fontSize: "1rem",
+                        fontSize: "1rem"
                     }}
                 />
             </div>
