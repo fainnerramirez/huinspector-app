@@ -95,7 +95,7 @@ export function AppSidebar() {
             <HuInspectorLogo size={32} className="shrink-0" />
             <div className="flex flex-col">
               <Link to="/" className="flex flex-col gap-0">
-                <h2 className="font-bold text-lg text-black">HuInspector</h2>
+                <h2 className="font-bold text-lg text-black dark:text-white">HuInspector</h2>
                 <span className="text-xs text-muted-foreground">Avianca Evolutivos</span></Link>
             </div>
           </div>

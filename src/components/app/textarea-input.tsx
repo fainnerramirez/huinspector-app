@@ -31,7 +31,7 @@ export default function TextareaInput({
     };
 
     return (
-        <Card className="w-full max-w-xl mx-auto p-0 bg-transparent gap-1 rounded-4xl shadow-md border border-gray-300">
+        <Card className=" w-full max-w-xl mx-auto p-0 bg-transparent gap-1 rounded-4xl shadow-md border border-gray-300">
             <div className="p-1 m-0">
                 <TextArea
                     className={cn("rounded-t-4xl!")}
@@ -54,7 +54,10 @@ export default function TextareaInput({
                     <IconButton
                         onClick={handleSubmit}
                         variant="accent"
-                        className={cn("!bg-black text-white hover:!bg-gray-800", disabled && "opacity-50 cursor-not-allowed", "!rounded-full")}
+                        className={
+                            cn("hover:!bg-gray-800 dark:hover:!bg-gray-200 cursor-pointer bg-black text-white dark:bg-white dark:text-black",
+                                disabled && "opacity-50 cursor-not-allowed",
+                                "!rounded-full")}
                     >
                         <ArrowUp />
                     </IconButton>

@@ -1,10 +1,7 @@
 const AGENT_NAME = 'HU Inspector Assistant';
-
 const MODEL = 'gpt-4o-mini';
-
 const INSTRUCTIONS_MODEL = `Eres un experto analista de Historias de Usuario (HU) en metodologías ágiles.
                                Tu tarea es analizar HU y detectar problemas de calidad, claridad y completitud.`;
-
 const PROMPT_INSTRUCTIONS = `
 # Eres un analista senior de producto.
 
