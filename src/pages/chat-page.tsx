@@ -1,17 +1,19 @@
 import PreviewMessageState from "@/components/chat/PreviewStateHU";
 import WelcomeChat from "@/components/chat/welcome-chat";
+import type { CardResultItemProps } from "@/components/resultAgent/CardResult";
 import { HUInspectorService } from "@/service/huInspector.service";
 import { useHuStore } from "@/store/huinspector-store";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import ResultAgentPage from "./result-agent";
 
 type AnalysisResult = {
     progress: string[];
-    gaps: string[];
-    missingQuestions: string[];
-    risks: string[];
-    ambiguities: string[];
-    recommendations: string[];
+    gaps: CardResultItemProps[];
+    missingQuestions: CardResultItemProps[];
+    risks: CardResultItemProps[];
+    ambiguities: CardResultItemProps[];
+    recommendations: CardResultItemProps[];
 };
 
 export default function ChatPage() {
@@ -75,6 +77,12 @@ export default function ChatPage() {
                     <PreviewMessageState
                         messageState={analysisData?.progress ?? ["Analizando HU..."]}
                     />
+                )
+            }
+
+            {
+                huState === "Success" && (
+                    <ResultAgentPage title="Example title" items={analysisData} />
                 )
             }
 
