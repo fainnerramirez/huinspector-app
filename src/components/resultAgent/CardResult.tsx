@@ -29,13 +29,15 @@ function CardResultItem(item: CardResultItemProps) {
 }
 
 export default function CardResult({ data }: CardResultProps) {
+    const isLastCard = (idx: number) => idx === data.length - 1;
+
     return (
         <div className="grid grid-cols-2 gap-3 w-full p-4 md:p-6">
             {
                 data.map((find, idx) => (
                     <Card 
                         key={idx}
-                        className="animate-in fade-in slide-in-from-bottom-4 duration-500"
+                        className={`animate-in fade-in slide-in-from-bottom-4 duration-500 ${isLastCard(idx) ? 'col-span-2' : ''}`}
                         style={{
                             animationDelay: `${idx * 100}ms`
                         }}
