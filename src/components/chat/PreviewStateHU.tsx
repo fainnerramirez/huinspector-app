@@ -17,7 +17,10 @@ export default function PreviewMessageState({
         if (messageState.length === 0) return;
 
         const interval = setInterval(() => {
-            setIndex((prev) => (prev + 1) % messageState.length);
+            setIndex((prev) => {
+                const nextIndex = prev + 1;
+                return nextIndex < messageState.length ? nextIndex : prev;
+            });
         }, 3000);
 
         return () => clearInterval(interval);

@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import React from "react";
 import TextareaInput from "../app/textarea-input";
 import { TextAnimate } from "../ui/text-animate";
 
@@ -9,7 +8,7 @@ interface WelcomeChatProps {
 
 export default function WelcomeChat({ onSubmit }: WelcomeChatProps) {
     return (
-        <React.Fragment>
+        <div className="w-full max-w-4xl mx-auto">
             <TextAnimate
                 animation='scaleUp'
                 duration={0.6}
@@ -22,6 +21,6 @@ export default function WelcomeChat({ onSubmit }: WelcomeChatProps) {
                     onSubmit={onSubmit}
                 />
             </div>
-        </React.Fragment>
+        </div>
     )
 }

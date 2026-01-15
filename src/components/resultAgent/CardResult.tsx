@@ -1,4 +1,3 @@
-import { cn } from "@/lib/utils";
 import { Badge } from "../ui/badge";
 import { Card, CardContent, CardHeader } from "../ui/card";
 
@@ -9,43 +8,51 @@ export interface CardResultItemProps {
 }
 
 interface CardResultProps {
-    title: string,
-    items: CardResultItemProps[]
+    data: {
+        title: string,
+        items: CardResultItemProps[]
+    }[]
 }
 
 function CardResultItem(item: CardResultItemProps) {
     return (
-        <Card>
-            <CardContent>
-                <div className={cn("p-2 border-blue-500 borde-b-2 text-left")}>
-                    {item.content}
-                </div>
-                <div className={cn("flex justify-start items-center gap-2 p-1")}>
-                    <Badge variant={"default"}>
-                        {item.priority}
-                    </Badge>
-                    <Badge variant={"outline"}>
-                        {item.category}
-                    </Badge>
-                </div>
-            </CardContent>
-        </Card>
+        <div className="border border-gray-200 rounded-lg p-2">
+            <div className="text-left">
+                {item.content}
+            </div>
+            <div className="flex justify-start items-center gap-2 pt-1">
+                <Badge variant="default">{item.priority}</Badge>
+                <Badge variant="outline">{item.category}</Badge>
+            </div>
+        </div>
     )
 }
 
-export default function CardResult({ title, items }: CardResultProps) {
+export default function CardResult({ data }: CardResultProps) {
     return (
-        <Card>
-            <CardHeader>
-                {title}
-            </CardHeader>
-            <CardContent>
-                {
-                    items.map(item => (
-                        <CardResultItem {...item} />
-                    ))
-                }
-            </CardContent>
-        </Card>
+        <div className="grid grid-cols-2 gap-3 w-full p-4 md:p-6">
+            {
+                data.map((find, idx) => (
+                    <Card 
+                        key={idx}
+                        className="animate-in fade-in slide-in-from-bottom-4 duration-500"
+                        style={{
+                            animationDelay: `${idx * 100}ms`
+                        }}
+                    >
+                        <CardHeader>
+                            {find.title}
+                        </CardHeader>
+                        <CardContent className="flex flex-col gap-2">
+                            {
+                                find.items.map(item => (
+                                    <CardResultItem {...item} />
+                                ))
+                            }
+                        </CardContent>
+                    </Card>
+                ))
+            }
+        </div>
     )
 }
