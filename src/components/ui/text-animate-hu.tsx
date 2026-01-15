@@ -58,13 +58,6 @@ const defaultContainerVariants: Variants = {
         transition: { staggerChildren: 0.05, staggerDirection: -1 },
     },
 }
-
-const defaultItemVariants: Variants = {
-    hidden: { opacity: 0 },
-    show: { opacity: 1 },
-    exit: { opacity: 0 },
-}
-
 /* ───────────────── ANIMATION PRESETS ───────────────── */
 
 const animationPresets: Record<
