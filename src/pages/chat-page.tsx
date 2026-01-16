@@ -72,10 +72,17 @@ export default function ChatPage() {
                 )
             }
             {
-                huState === "Loading" && (
+                huState === "Loading" && progress.length === 0 && (
+                    <div className="flex items-center justify-center w-full h-full">
+                        <WelcomeChat onSubmit={handleAnalyzeHU} />
+                    </div>
+                )
+            }
+            {
+                huState === "Loading" && progress.length > 0 && (
                     <div className="flex items-center justify-center w-full h-full">
                         <PreviewMessageState
-                            messageState={progress.length ? progress : ["Analizando HU..."]}
+                            messageState={progress}
                         />
                     </div>
                 )

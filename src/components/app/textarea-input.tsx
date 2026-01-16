@@ -1,9 +1,12 @@
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { useHuStore } from "@/store/huinspector-store";
 import TextArea from "antd/es/input/TextArea";
 import { ArrowUp } from "lucide-react";
 import { useState } from "react";
 import { IconButton } from "../animate-ui/components/buttons/icon";
+import { Button } from "../ui/button";
+import { Spinner } from "../ui/spinner";
 
 interface TextareaInputProps {
     onSubmit: (value: string) => void;
@@ -17,6 +20,7 @@ export default function TextareaInput({
     disabled = false
 }: TextareaInputProps) {
 
+    const { huState } = useHuStore();
     const [value, setValue] = useState("");
 
     const handleSubmit = () => {
@@ -51,16 +55,31 @@ export default function TextareaInput({
             </div>
             <div className="flex justify-end p-3">
                 <div className="flex gap-2">
-                    <IconButton
-                        onClick={handleSubmit}
-                        variant="accent"
-                        className={
-                            cn("hover:!bg-gray-800 dark:hover:!bg-gray-200 cursor-pointer bg-black text-white dark:bg-white dark:text-black",
-                                disabled && "opacity-50 cursor-not-allowed",
-                                "!rounded-full")}
-                    >
-                        <ArrowUp />
-                    </IconButton>
+                    {
+                        huState === "Loading" ? (
+                            <Button
+                                variant={"default"}
+                                className={cn(
+                                    "hover:!bg-gray-800 dark:hover:!bg-gray-200 cursor-pointer bg-black text-white dark:bg-white dark:text-black",
+                                    "!rounded-full gap-2"
+                                )}
+                            >
+                                <Spinner />
+                                Generando análisis...
+                            </Button>
+                        ) : (
+                            <IconButton
+                                onClick={handleSubmit}
+                                variant="accent"
+                                className={
+                                    cn("hover:!bg-gray-800 dark:hover:!bg-gray-200 cursor-pointer bg-black text-white dark:bg-white dark:text-black",
+                                        disabled && "opacity-50 cursor-not-allowed",
+                                        "!rounded-full")}
+                            >
+                                <ArrowUp />
+                            </IconButton>
+                        )
+                    }
                 </div>
             </div>
         </Card>
