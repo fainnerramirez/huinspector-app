@@ -18,7 +18,7 @@ export default function ChatPage() {
     const handleAnalyzeHU = async (huContent: string) => {
 
         try {
-
+            //is aborted
             isCancelledRef.current = false;
             const controller = new AbortController();
             setAbortController(controller);
