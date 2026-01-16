@@ -1,3 +1,4 @@
+import FloatingAIChat from "@/components/chat/floating-ai-chat";
 import CardResult, { type CardResultItemProps } from "@/components/resultAgent/CardResult";
 import { cn } from "@/lib/utils";
 
@@ -12,8 +13,11 @@ export interface ResultAgentPageProps {
 
 export default function ResultAgentPage({ data }: ResultAgentPageProps) {
     return (
-        <div className={cn("w-full max-w-7xl mx-auto")}>
-            <CardResult data={data} />
-        </div>
+        <>
+            <div className={cn("w-full max-w-7xl mx-auto")}>
+                <CardResult data={data} />
+            </div>
+            <FloatingAIChat resultAnalysis={JSON.stringify(data)} />
+        </>
     )
 }
