@@ -4,21 +4,29 @@ import WelcomeChat from "@/components/chat/welcome-chat";
 import { HUInspectorService } from "@/service/huInspector.service";
 import { useHuStore } from "@/store/huinspector-store";
 import { ArrowLeft } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import ResultAgentPage, { type dataResultAgent } from "./result-agent";
 
 export default function ChatPage() {
 
     const [progress, setProgress] = useState<string[]>([])
     const [analysisData, setAnalysisData] = useState<dataResultAgent[]>([]);
+    const [abortController, setAbortController] = useState<AbortController | null>(null);
+    const isCancelledRef = useRef(false);
     const { huState, setHUState } = useHuStore();
 
     const handleAnalyzeHU = async (huContent: string) => {
 
         try {
 
+            isCancelledRef.current = false;
+            const controller = new AbortController();
+            setAbortController(controller);
             setHUState("Loading")
-            const result = await HUInspectorService.analyzeHU(huContent);
+            const result = await HUInspectorService.analyzeHU(huContent, controller.signal);
+
+            if (isCancelledRef.current) return;
+
             console.log("result analysis: ", result);
             setProgress(result.progress);
 
@@ -48,12 +56,31 @@ export default function ChatPage() {
             const totalTimeMs = (result.progress.length * 3000) + 5000;
             await new Promise(resolve => setTimeout(resolve, totalTimeMs));
 
-            setAnalysisData(data);
-            setHUState("Success");
+            if (!isCancelledRef.current) {
+                setAnalysisData(data);
+                setHUState("Success");
+            }
         } catch (error) {
             console.error("Error analyzing HU:", error);
-            setHUState("Error");
+            // Si es un error de abort (cancelación), no hacer nada
+            // Si es otro error, mostrar pantalla de error
+            if (!(error instanceof Error && error.name === "AbortError")) {
+                setHUState("Error");
+            }
+        } finally {
+            setAbortController(null);
         }
+    };
+
+    const handleCancel = () => {
+        isCancelledRef.current = true;
+        if (abortController) {
+            abortController.abort();
+        }
+        setProgress([]);
+        setAnalysisData([]);
+        setHUState("Idle");
+        setAbortController(null);
     };
 
     const handleReset = () => {
@@ -67,7 +94,7 @@ export default function ChatPage() {
             {
                 (huState === "Idle" || (huState === "Loading" && progress.length === 0)) && (
                     <div className="flex items-center justify-center w-full h-full">
-                        <WelcomeChat onSubmit={handleAnalyzeHU} />
+                        <WelcomeChat onSubmit={handleAnalyzeHU} onCancel={handleCancel} />
                     </div>
                 )
             }

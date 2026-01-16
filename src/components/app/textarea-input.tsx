@@ -4,18 +4,21 @@ import { useHuStore } from "@/store/huinspector-store";
 import TextArea from "antd/es/input/TextArea";
 import { ArrowUp } from "lucide-react";
 import { useState } from "react";
+import { FaStop } from "react-icons/fa";
 import { IconButton } from "../animate-ui/components/buttons/icon";
 import { Button } from "../ui/button";
 import { Spinner } from "../ui/spinner";
 
 interface TextareaInputProps {
     onSubmit: (value: string) => void;
+    onCancel?: () => void;
     placeholder?: string;
     disabled?: boolean;
 }
 
 export default function TextareaInput({
     onSubmit,
+    onCancel,
     placeholder = "Describe tu historia de usuario aquí...",
     disabled = false
 }: TextareaInputProps) {
@@ -57,16 +60,29 @@ export default function TextareaInput({
                 <div className="flex gap-2">
                     {
                         huState === "Loading" ? (
-                            <Button
-                                variant={"default"}
-                                className={cn(
-                                    "hover:!bg-gray-800 dark:hover:!bg-gray-200 cursor-pointer bg-black text-white dark:bg-white dark:text-black",
-                                    "!rounded-full gap-2"
-                                )}
-                            >
-                                <Spinner />
-                                Generando análisis...
-                            </Button>
+                            <>
+                                <Button
+                                    variant={"default"}
+                                    className={cn(
+                                        "hover:!bg-gray-800 dark:hover:!bg-gray-200 cursor-pointer bg-black text-white dark:bg-white dark:text-black",
+                                        "!rounded-full gap-2"
+                                    )}
+                                >
+                                    <Spinner />
+                                    Generando análisis...
+                                </Button>
+                                <IconButton
+                                    onClick={onCancel}
+                                    variant="accent"
+                                    className={cn(
+                                        "hover:!bg-red-600 dark:hover:!bg-red-600 cursor-pointer bg-red-500 text-white dark:bg-red-500 dark:text-white",
+                                        "!rounded-full"
+                                    )}
+                                    title="Cancelar análisis"
+                                >
+                                    <FaStop size={20} />
+                                </IconButton>
+                            </>
                         ) : (
                             <IconButton
                                 onClick={handleSubmit}

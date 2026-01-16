@@ -1,7 +1,7 @@
 import { HUInspectorRepository } from "@/repository/huInspector.repository";
 
 export class HUInspectorService {
-    static async analyzeHU(huContent: string) {
-        return await HUInspectorRepository.analyzeHURun(huContent);
+    static async analyzeHU(huContent: string, signal?: AbortSignal) {
+        return await HUInspectorRepository.analyzeHURun(huContent, signal);
     }
 }

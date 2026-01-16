@@ -5,9 +5,10 @@ import { TextAnimate } from "../ui/text-animate";
 
 interface WelcomeChatProps {
     onSubmit: (content: string) => Promise<void>
+    onCancel?: () => void
 }
 
-export default function WelcomeChat({ onSubmit }: WelcomeChatProps) {
+export default function WelcomeChat({ onSubmit, onCancel }: WelcomeChatProps) {
 
     const { huState } = useHuStore();
 
@@ -23,6 +24,7 @@ export default function WelcomeChat({ onSubmit }: WelcomeChatProps) {
             <div className="animate-in fade-in duration-700 w-full">
                 <TextareaInput
                     onSubmit={onSubmit}
+                    onCancel={onCancel}
                     disabled={huState === "Loading"}
                 />
             </div>

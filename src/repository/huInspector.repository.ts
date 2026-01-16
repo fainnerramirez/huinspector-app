@@ -34,7 +34,7 @@ export class HUInspectorRepository {
         }
     }
 
-    static async analyzeHURun(huContent: string): Promise<HUAnalysisResult> {
+    static async analyzeHURun(huContent: string, signal?: AbortSignal): Promise<HUAnalysisResult> {
 
         this.initialize();
 
@@ -43,7 +43,7 @@ export class HUInspectorRepository {
             if (huContent.trim().length === 0) throw new Error('El contenido de la HU está vacío.');
             console.log("Iniciando análisis de HU...");
             const prompt = getSystemPrompt(huContent);
-            const result = await run(this.agent!, prompt);
+            const result = await run(this.agent!, prompt, { signal });
             return result.finalOutput as HUAnalysisResult;
 
         } catch (error) {
