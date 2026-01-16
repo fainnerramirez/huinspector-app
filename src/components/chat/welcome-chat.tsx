@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { useHuStore } from "@/store/huinspector-store";
 import TextareaInput from "../app/textarea-input";
 import { TextAnimate } from "../ui/text-animate";
 
@@ -7,6 +8,9 @@ interface WelcomeChatProps {
 }
 
 export default function WelcomeChat({ onSubmit }: WelcomeChatProps) {
+
+    const { huState } = useHuStore();
+
     return (
         <div className="w-full max-w-4xl mx-auto">
             <TextAnimate
@@ -19,6 +23,7 @@ export default function WelcomeChat({ onSubmit }: WelcomeChatProps) {
             <div className="animate-in fade-in duration-700 w-full">
                 <TextareaInput
                     onSubmit={onSubmit}
+                    disabled={huState === "Loading"}
                 />
             </div>
         </div>

@@ -65,14 +65,7 @@ export default function ChatPage() {
     return (
         <div className="w-full h-full flex flex-col items-start justify-start px-4">
             {
-                huState === "Idle" && (
-                    <div className="flex items-center justify-center w-full h-full">
-                        <WelcomeChat onSubmit={handleAnalyzeHU} />
-                    </div>
-                )
-            }
-            {
-                huState === "Loading" && progress.length === 0 && (
+                (huState === "Idle" || (huState === "Loading" && progress.length === 0)) && (
                     <div className="flex items-center justify-center w-full h-full">
                         <WelcomeChat onSubmit={handleAnalyzeHU} />
                     </div>
