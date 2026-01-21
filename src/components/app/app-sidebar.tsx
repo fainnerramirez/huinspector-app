@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
+import { useHuStore } from "@/store/huinspector-store"
 import { Clock, MoreVertical, Pencil, Trash2 } from "lucide-react"
 import { useState } from "react"
 import { Link } from "react-router-dom"
@@ -33,6 +34,7 @@ interface HUItem {
 
 export function AppSidebar() {
 
+  const { setHUState } = useHuStore();
   const [huHistory, setHuHistory] = useState<HUItem[]>([])
   const [selectedHU, setSelectedHU] = useState<string | null>("1")
   const [renameDialogOpen, setRenameDialogOpen] = useState(false)
@@ -87,6 +89,12 @@ export function AppSidebar() {
     return date.toLocaleDateString()
   }
 
+  const handleResetChat = () => {
+    setHUState("Idle");
+    // setProgress([]);
+    // setAnalysisData([]);
+  }
+
   return (
     <>
       <aside className="w-64 border-r bg-background flex flex-col h-full">
@@ -104,7 +112,7 @@ export function AppSidebar() {
         <div className="flex-1 overflow-auto px-2 py-4">
           <div className="px-2 mb-4 flex flex-col gap-1">
             <Button
-              onClick={undefined}
+              onClick={handleResetChat}
               className="w-full justify-start gap-2 cursor-pointer"
               variant="default"
             >

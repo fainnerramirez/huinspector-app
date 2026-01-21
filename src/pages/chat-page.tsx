@@ -62,8 +62,6 @@ export default function ChatPage() {
             }
         } catch (error) {
             console.error("Error analyzing HU:", error);
-            // Si es un error de abort (cancelación), no hacer nada
-            // Si es otro error, mostrar pantalla de error
             if (!(error instanceof Error && error.name === "AbortError")) {
                 setHUState("Error");
             }

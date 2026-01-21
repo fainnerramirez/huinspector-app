@@ -48,13 +48,12 @@ function CardResultItem(item: CardResultItemProps) {
                 {item.content}
             </div>
             <div className="flex justify-start items-center gap-2 flex-wrap">
-                <Badge 
+                <Badge
                     variant="default"
-                    className={`text-xs font-semibold ${
-                        item.priority === 'high' ? 'bg-red-600' :
+                    className={`text-xs font-semibold ${item.priority === 'high' ? 'bg-red-600' :
                         item.priority === 'medium' ? 'bg-yellow-600' :
-                        'bg-green-600'
-                    }`}
+                            'bg-green-600'
+                        }`}
                 >
                     {priorityTranslations[item.priority]}
                 </Badge>
@@ -73,7 +72,7 @@ export default function CardResult({ data }: CardResultProps) {
         <div className="grid grid-cols-2 gap-4 w-full p-4 md:p-8">
             {
                 data.map((find, idx) => (
-                    <Card 
+                    <Card
                         key={idx}
                         className={`animate-in fade-in slide-in-from-bottom-4 duration-500 shadow-lg hover:shadow-xl transition-shadow border-0 bg-gradient-to-br from-white to-gray-50 ${isLastCard(idx) ? 'col-span-2' : ''}`}
                         style={{
