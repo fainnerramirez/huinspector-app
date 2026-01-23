@@ -13,6 +13,41 @@ interface Message {
     timestamp: Date;
 }
 
+const TypingIndicator = () => {
+    return (
+        <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+            <span>Escribiendo</span>
+            <div style={{ display: 'flex', gap: '2px' }}>
+                <span style={{ 
+                    animation: 'typing-dot 1.4s infinite',
+                    animationDelay: '0s'
+                }}>.</span>
+                <span style={{ 
+                    animation: 'typing-dot 1.4s infinite',
+                    animationDelay: '0.2s'
+                }}>.</span>
+                <span style={{ 
+                    animation: 'typing-dot 1.4s infinite',
+                    animationDelay: '0.4s'
+                }}>.</span>
+            </div>
+            <style>{`
+                @keyframes typing-dot {
+                    0%, 60%, 100% {
+                        opacity: 0.3;
+                        transform: translateY(0);
+                    }
+                    30% {
+                        opacity: 1;
+                        transform: translateY(-4px);
+                    }
+                }
+            `}</style>
+        </div>
+    );
+};
+
+
 
 export default function FloatingAIChat({ resultAnalysis, huContent }: { resultAnalysis: string, huContent: string }) {
     const [open, setOpen] = useState(false);
@@ -152,7 +187,7 @@ export default function FloatingAIChat({ resultAnalysis, huContent }: { resultAn
                                 borderRadius: '8px',
                                 backgroundColor: '#f5f5f5'
                             }}>
-                                Escribiendo...
+                                <TypingIndicator />
                             </div>
                         </div>
                     )}
