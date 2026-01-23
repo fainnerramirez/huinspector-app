@@ -31,6 +31,11 @@ export default function ChatPage() {
     const handleAnalyzeHU = async (huContent: string) => {
 
         try {
+            
+            setProgress([]);
+            setAnalysisData([]);
+            setCurrentChat(null);
+            setCurrentChatId(null);
 
             isCancelledRef.current = false;
             huContentUserRef.current = huContent;
