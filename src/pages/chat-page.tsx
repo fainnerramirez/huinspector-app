@@ -1,10 +1,13 @@
 import { IconButton } from "@/components/animate-ui/components/buttons/icon";
 import PreviewMessageState from "@/components/chat/PreviewStateHU";
 import WelcomeChat from "@/components/chat/welcome-chat";
+import { ChatRepository } from "@/repository/chat.repository";
 import { HUInspectorService } from "@/service/huInspector.service";
+import { useChatHistoryStore } from "@/store/chat-history-store";
 import { useHuStore } from "@/store/huinspector-store";
+import type { ChatHU } from "@/types/chat.types";
 import { ArrowLeft } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ResultAgentPage, { type dataResultAgent } from "./result-agent";
 
 export default function ChatPage() {
@@ -13,8 +16,17 @@ export default function ChatPage() {
     const [analysisData, setAnalysisData] = useState<dataResultAgent[]>([]);
     const [abortController, setAbortController] = useState<AbortController | null>(null);
     const isCancelledRef = useRef(false);
-    const { huState, setHUState } = useHuStore();
+    const { huState, setHUState, currentChat, setCurrentChat, setCurrentChatId } = useHuStore();
     const huContentUserRef = useRef<string>("");
+    const { triggerRefresh } = useChatHistoryStore();
+
+    // Efecto para cargar el chat seleccionado desde el store
+    useEffect(() => {
+        if (currentChat && huState === "Success") {
+            setAnalysisData(currentChat.analysisData);
+            huContentUserRef.current = currentChat.huContent;
+        }
+    }, [currentChat, huState]);
 
     const handleAnalyzeHU = async (huContent: string) => {
 
@@ -61,6 +73,33 @@ export default function ChatPage() {
             if (!isCancelledRef.current) {
                 setAnalysisData(data);
                 setHUState("Success");
+                
+                // Guardar en Firebase
+                try {
+                    const chatName = generateChatName(huContent);
+                    const chatId = await ChatRepository.saveChat({
+                        name: chatName,
+                        huContent: huContent,
+                        analysisData: data,
+                        timestamp: new Date(),
+                    });
+                    
+                    const savedChat: ChatHU = {
+                        id: chatId,
+                        name: chatName,
+                        huContent: huContent,
+                        analysisData: data,
+                        timestamp: new Date(),
+                    };
+                    
+                    setCurrentChat(savedChat);
+                    setCurrentChatId(chatId);
+                    
+                    // Notificar al sidebar para que recargue el historial
+                    triggerRefresh();
+                } catch (error) {
+                    console.error("Error saving chat to Firebase:", error);
+                }
             }
         } catch (error) {
             console.error("Error analyzing HU:", error);
@@ -70,6 +109,12 @@ export default function ChatPage() {
         } finally {
             setAbortController(null);
         }
+    };
+
+    const generateChatName = (content: string): string => {
+        // Extraer las primeras palabras del contenido como nombre
+        const words = content.trim().split(/\s+/).slice(0, 5).join(" ");
+        return words.length > 50 ? words.substring(0, 50) + "..." : words;
     };
 
     const handleCancel = () => {
@@ -89,10 +134,12 @@ export default function ChatPage() {
         setProgress([]);
         setAnalysisData([]);
         huContentUserRef.current = "";
+        setCurrentChat(null);
+        setCurrentChatId(null);
     };
 
     return (
-        <div className="w-full h-full flex flex-col items-start justify-start px-4">
+        <div className="w-full h-full flex flex-col items-start justify-start px-4" data-tour="chat-area">
             {
                 (huState === "Idle" || (huState === "Loading" && progress.length === 0)) && (
                     <div className="flex items-center justify-center w-full h-full">

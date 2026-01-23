@@ -1,79 +1,123 @@
 import {
-  Dialog,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPanel,
-  DialogTitle
-} from "@/components/animate-ui/components/headless/dialog"
-import { HuInspectorLogo } from "@/components/icons/hu-inspector-logo"
-import { Button } from "@/components/ui/button"
+    Dialog,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogPanel,
+    DialogTitle
+} from "@/components/animate-ui/components/headless/dialog";
+import { HuInspectorLogo } from "@/components/icons/hu-inspector-logo";
+import { Button } from "@/components/ui/button";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Input } from "@/components/ui/input"
-import { cn } from "@/lib/utils"
-import { useHuStore } from "@/store/huinspector-store"
-import { Clock, MoreVertical, Pencil, Trash2 } from "lucide-react"
-import { useState } from "react"
-import { Link } from "react-router-dom"
-import { AnimateIcon } from "../animate-ui/icons/icon"
-import { Plus } from "../animate-ui/icons/plus"
-import { Route } from "../animate-ui/icons/route"
-import { Search } from "../animate-ui/icons/search"
-
-interface HUItem {
-  id: string
-  name: string
-  timestamp: Date
-}
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+import { useAppTour } from "@/hooks/use-app-tour";
+import { cn } from "@/lib/utils";
+import { ChatRepository } from "@/repository/chat.repository";
+import { useChatHistoryStore } from "@/store/chat-history-store";
+import { useHuStore } from "@/store/huinspector-store";
+import type { ChatHU } from "@/types/chat.types";
+import { Clock, MoreVertical, Pencil, Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { AnimateIcon } from "../animate-ui/icons/icon";
+import { Plus } from "../animate-ui/icons/plus";
+import { Route } from "../animate-ui/icons/route";
+import { Search } from "../animate-ui/icons/search";
+import { SearchChatsDialog } from "../chat/search-chats-dialog";
+import { Spinner } from "../ui/spinner";
 
 export function AppSidebar() {
 
-  const { setHUState } = useHuStore();
-  const [huHistory, setHuHistory] = useState<HUItem[]>([])
-  const [selectedHU, setSelectedHU] = useState<string | null>("1")
-  const [renameDialogOpen, setRenameDialogOpen] = useState(false)
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
-  const [editingHU, setEditingHU] = useState<HUItem | null>(null)
-  const [newName, setNewName] = useState("")
+  const { setHUState, setCurrentChat, currentChatId, setCurrentChatId } = useHuStore();
+  const [huHistory, setHuHistory] = useState<ChatHU[]>([]);
+  const [selectedHU, setSelectedHU] = useState<string | null>(null);
+  const [renameDialogOpen, setRenameDialogOpen] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [searchDialogOpen, setSearchDialogOpen] = useState(false);
+  const [editingHU, setEditingHU] = useState<ChatHU | null>(null);
+  const [newName, setNewName] = useState("");
+  const [loading, setLoading] = useState(false);
+  const { startTour } = useAppTour();
+  const { refreshTrigger } = useChatHistoryStore();
 
-  const handleRename = (hu: HUItem) => {
-    setEditingHU(hu)
-    setNewName(hu.name)
-    setRenameDialogOpen(true)
-  }
+  // Cargar chats al montar el componente y cuando cambie refreshTrigger
+  useEffect(() => {
+    loadChats();
+  }, [refreshTrigger]);
 
-  const handleConfirmRename = () => {
+  // Sincronizar selectedHU con currentChatId del store
+  useEffect(() => {
+    if (currentChatId) {
+      setSelectedHU(currentChatId);
+    }
+  }, [currentChatId]);
+
+  const loadChats = async () => {
+    setLoading(true);
+    try {
+      const chats = await ChatRepository.getAllChats();
+      setHuHistory(chats);
+    } catch (error) {
+      console.error("Error loading chats:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleRename = (hu: ChatHU) => {
+    setEditingHU(hu);
+    setNewName(hu.name);
+    setRenameDialogOpen(true);
+  };
+
+  const handleConfirmRename = async () => {
     if (editingHU && newName.trim()) {
-      setHuHistory(huHistory.map(hu =>
-        hu.id === editingHU.id ? { ...hu, name: newName.trim() } : hu
-      ))
-      setRenameDialogOpen(false)
-      setEditingHU(null)
-      setNewName("")
-    }
-  }
-
-  const handleDelete = (hu: HUItem) => {
-    setEditingHU(hu)
-    setDeleteDialogOpen(true)
-  }
-
-  const handleConfirmDelete = () => {
-    if (editingHU) {
-      setHuHistory(huHistory.filter(hu => hu.id !== editingHU.id))
-      if (selectedHU === editingHU.id) {
-        setSelectedHU(huHistory[0]?.id || null)
+      try {
+        await ChatRepository.updateChatName(editingHU.id, newName.trim());
+        setHuHistory(huHistory.map(hu =>
+          hu.id === editingHU.id ? { ...hu, name: newName.trim() } : hu
+        ));
+        setRenameDialogOpen(false);
+        setEditingHU(null);
+        setNewName("");
+      } catch (error) {
+        console.error("Error renaming chat:", error);
       }
-      setDeleteDialogOpen(false)
-      setEditingHU(null)
     }
-  }
+  };
+
+  const handleDelete = (hu: ChatHU) => {
+    setEditingHU(hu);
+    setDeleteDialogOpen(true);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (editingHU) {
+      try {
+        await ChatRepository.deleteChat(editingHU.id);
+        const updatedHistory = huHistory.filter(hu => hu.id !== editingHU.id);
+        setHuHistory(updatedHistory);
+        
+        if (selectedHU === editingHU.id) {
+          setSelectedHU(null);
+          setCurrentChatId(null);
+          setCurrentChat(null);
+          setHUState("Idle");
+        }
+        
+        setDeleteDialogOpen(false);
+        setEditingHU(null);
+      } catch (error) {
+        console.error("Error deleting chat:", error);
+      }
+    }
+  };
 
   const formatTimestamp = (date: Date) => {
     const now = new Date()
@@ -87,13 +131,26 @@ export function AppSidebar() {
     if (days === 1) return "Ayer"
     if (days < 7) return `Hace ${days}d`
     return date.toLocaleDateString()
-  }
+  };
 
   const handleResetChat = () => {
     setHUState("Idle");
-    // setProgress([]);
-    // setAnalysisData([]);
-  }
+    setCurrentChat(null);
+    setCurrentChatId(null);
+    setSelectedHU(null);
+  };
+
+  const handleSelectChat = async (chat: ChatHU) => {
+    setSelectedHU(chat.id);
+    setCurrentChatId(chat.id);
+    setCurrentChat(chat);
+    setHUState("Success");
+  };
+
+  const handleSearchSelect = (chat: ChatHU) => {
+    handleSelectChat(chat);
+    setSearchDialogOpen(false);
+  };
 
   return (
     <>
@@ -112,6 +169,7 @@ export function AppSidebar() {
         <div className="flex-1 overflow-auto px-2 py-4">
           <div className="px-2 mb-4 flex flex-col gap-1">
             <Button
+              data-tour="new-chat"
               onClick={handleResetChat}
               className="w-full justify-start gap-2 cursor-pointer"
               variant="default"
@@ -122,7 +180,8 @@ export function AppSidebar() {
               Nuevo Chat
             </Button>
             <Button
-              onClick={undefined}
+              data-tour="search-chats"
+              onClick={() => setSearchDialogOpen(true)}
               className="w-full justify-start gap-2 cursor-pointer"
               variant="outline"
             >
@@ -132,7 +191,8 @@ export function AppSidebar() {
               Buscar chats
             </Button>
             <Button
-              onClick={undefined}
+              data-tour="first-steps"
+              onClick={startTour}
               className="w-full justify-start gap-2 cursor-pointer"
               variant="outline"
             >
@@ -143,13 +203,17 @@ export function AppSidebar() {
             </Button>
           </div>
 
-          <div className="px-2 mb-2">
+          <div className="px-2 mb-2" data-tour="chat-history">
             <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground mb-2">
               <Clock className="h-3.5 w-3.5" />
               Historial de HUs
             </div>
             <div className="space-y-1">
-              {huHistory.length === 0 ? (
+              {loading ? (
+                <div className="flex items-center justify-center py-8">
+                  <Spinner />
+                </div>
+              ) : huHistory.length === 0 ? (
                 <div className="px-2 py-8 text-center text-sm text-muted-foreground">
                   No hay HUs en el historial
                 </div>
@@ -163,7 +227,7 @@ export function AppSidebar() {
                     )}
                   >
                     <button
-                      onClick={() => setSelectedHU(hu.id)}
+                      onClick={() => handleSelectChat(hu)}
                       className="flex-1 text-left"
                     >
                       <div className="flex flex-col items-start gap-1 w-full">
@@ -214,6 +278,13 @@ export function AppSidebar() {
           </p>
         </div>
       </aside>
+
+      {/* Search Dialog */}
+      <SearchChatsDialog 
+        open={searchDialogOpen}
+        onClose={setSearchDialogOpen}
+        onSelectChat={handleSearchSelect}
+      />
 
       {/* Rename Dialog */}
       <Dialog open={renameDialogOpen} onClose={setRenameDialogOpen}>

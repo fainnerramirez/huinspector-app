@@ -68,7 +68,7 @@ export class HUInspectorRepository {
         }
     }
 
-    static async generateContentHu(questionUser: string, resultAnalysis: string): Promise<string> {
+    static async generateContentHu(questionUser: string, resultAnalysis: string, huContent: string): Promise<string> {
         this.initialize();
 
         try {
@@ -76,7 +76,7 @@ export class HUInspectorRepository {
             if (questionUser.trim().length === 0) throw new Error('El contenido de la HU está vacío.');
             if (resultAnalysis.trim().length === 0) throw new Error('El análisis de la HU está vacío.');
             console.log("Iniciando generación de contenido para HU...");
-            const prompt = getSystemPromptHUGeneration(questionUser, resultAnalysis);
+            const prompt = getSystemPromptHUGeneration(questionUser, resultAnalysis, huContent);
             const response = await run(this.agentHU!, prompt);
             const generatedContent = response.finalOutput ?? "No hubo respuesta del agente.";
             return generatedContent;
