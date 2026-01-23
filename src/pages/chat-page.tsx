@@ -20,7 +20,6 @@ export default function ChatPage() {
     const huContentUserRef = useRef<string>("");
     const { triggerRefresh } = useChatHistoryStore();
 
-    // Efecto para cargar el chat seleccionado desde el store
     useEffect(() => {
         if (currentChat && huState === "Success") {
             setAnalysisData(currentChat.analysisData);
@@ -31,7 +30,7 @@ export default function ChatPage() {
     const handleAnalyzeHU = async (huContent: string) => {
 
         try {
-            
+
             setProgress([]);
             setAnalysisData([]);
             setCurrentChat(null);
@@ -79,8 +78,8 @@ export default function ChatPage() {
                 setAnalysisData(data);
                 setHUState("Success");
                 
-                // Guardar en Firebase
                 try {
+
                     const chatName = generateChatName(huContent);
                     const chatId = await ChatRepository.saveChat({
                         name: chatName,
@@ -99,8 +98,6 @@ export default function ChatPage() {
                     
                     setCurrentChat(savedChat);
                     setCurrentChatId(chatId);
-                    
-                    // Notificar al sidebar para que recargue el historial
                     triggerRefresh();
                 } catch (error) {
                     console.error("Error saving chat to Firebase:", error);
@@ -117,7 +114,6 @@ export default function ChatPage() {
     };
 
     const generateChatName = (content: string): string => {
-        // Extraer las primeras palabras del contenido como nombre
         const words = content.trim().split(/\s+/).slice(0, 5).join(" ");
         return words.length > 50 ? words.substring(0, 50) + "..." : words;
     };
