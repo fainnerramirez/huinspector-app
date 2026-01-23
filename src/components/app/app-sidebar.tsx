@@ -1,19 +1,19 @@
 import {
-    Dialog,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogPanel,
-    DialogTitle
+  Dialog,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogPanel,
+  DialogTitle
 } from "@/components/animate-ui/components/headless/dialog";
 import { HuInspectorLogo } from "@/components/icons/hu-inspector-logo";
 import { Button } from "@/components/ui/button";
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { useAppTour } from "@/hooks/use-app-tour";
@@ -43,6 +43,8 @@ export function AppSidebar() {
   const [editingHU, setEditingHU] = useState<ChatHU | null>(null);
   const [newName, setNewName] = useState("");
   const [loading, setLoading] = useState(false);
+  const [renameLoading, setRenameLoading] = useState(false);
+  const [deleteLoading, setDeleteLoading] = useState(false);
   const { startTour } = useAppTour();
   const { refreshTrigger } = useChatHistoryStore();
 
@@ -78,6 +80,7 @@ export function AppSidebar() {
 
   const handleConfirmRename = async () => {
     if (editingHU && newName.trim()) {
+      setRenameLoading(true);
       try {
         await ChatRepository.updateChatName(editingHU.id, newName.trim());
         setHuHistory(huHistory.map(hu =>
@@ -88,6 +91,8 @@ export function AppSidebar() {
         setNewName("");
       } catch (error) {
         console.error("Error renaming chat:", error);
+      } finally {
+        setRenameLoading(false);
       }
     }
   };
@@ -99,6 +104,7 @@ export function AppSidebar() {
 
   const handleConfirmDelete = async () => {
     if (editingHU) {
+      setDeleteLoading(true);
       try {
         await ChatRepository.deleteChat(editingHU.id);
         const updatedHistory = huHistory.filter(hu => hu.id !== editingHU.id);
@@ -115,6 +121,8 @@ export function AppSidebar() {
         setEditingHU(null);
       } catch (error) {
         console.error("Error deleting chat:", error);
+      } finally {
+        setDeleteLoading(false);
       }
     }
   };
@@ -299,18 +307,33 @@ export function AppSidebar() {
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             placeholder="Nombre de la HU"
+            disabled={renameLoading}
             onKeyDown={(e) => {
-              if (e.key === "Enter") {
+              if (e.key === "Enter" && !renameLoading) {
                 handleConfirmRename()
               }
             }}
           />
           <DialogFooter>
-            <Button variant="outline" onClick={() => setRenameDialogOpen(false)}>
+            <Button 
+              variant="outline" 
+              onClick={() => setRenameDialogOpen(false)}
+              disabled={renameLoading}
+            >
               Cancelar
             </Button>
-            <Button onClick={handleConfirmRename}>
-              Guardar
+            <Button 
+              onClick={handleConfirmRename}
+              disabled={renameLoading || !newName.trim()}
+            >
+              {renameLoading ? (
+                <>
+                  <Spinner className="h-4 w-4" />
+                  Guardando...
+                </>
+              ) : (
+                "Guardar"
+              )}
             </Button>
           </DialogFooter>
         </DialogPanel>
@@ -326,11 +349,26 @@ export function AppSidebar() {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setDeleteDialogOpen(false)}>
+            <Button 
+              variant="outline" 
+              onClick={() => setDeleteDialogOpen(false)}
+              disabled={deleteLoading}
+            >
               Cancelar
             </Button>
-            <Button variant="destructive" onClick={handleConfirmDelete}>
-              Eliminar
+            <Button 
+              variant="destructive" 
+              onClick={handleConfirmDelete}
+              disabled={deleteLoading}
+            >
+              {deleteLoading ? (
+                <>
+                  <Spinner className="h-4 w-4" />
+                  Eliminando...
+                </>
+              ) : (
+                "Eliminar"
+              )}
             </Button>
           </DialogFooter>
         </DialogPanel>
