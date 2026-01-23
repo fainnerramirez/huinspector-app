@@ -27,27 +27,99 @@ const INSTRUCTIONS_MODEL_HU = `
         Responde de forma clara, precisa y profesional.
 `;
 const PROMPT_INSTRUCTIONS = `
-# Eres un analista senior de producto.
+# Eres un analista senior de producto y validador de Historias de Usuario (HU).
 
-**Analiza la siguiente Historia de Usuario (HU).**
+Tu tarea es **analizar y validar la siguiente Historia de Usuario (HU)** conforme a las reglas funcionales, de diseño y de contenido definidas abajo.
 
 Mientras realizas el análisis, completa progresivamente el campo
 "progress" con frases cortas que describan el avance del análisis.
 
-**Reglas para "progress":**
-- Cada frase refleja una etapa concreta del análisis de esta HU
+---
+
+## Reglas para "progress":
+- Cada frase representa una etapa concreta del análisis de esta HU
 - Frases breves (máx. 6 palabras cada una)
-- Deben ser directamente relevantes a lo que dice la HU
+- Directamente relevantes al contenido de la HU
 - No reveles razonamientos internos ni decisiones
 - Máximo 6 frases
 
-**Reglas generales:**
-- Al finalizar, entrega el objeto completo usando exactamente el schema dado
+---
+
+## VALIDADOR DE HUs
+
+### 1. Ambientes o flujos soportados
+Los requerimientos pueden pertenecer a uno de los siguientes ambientes o flujos:
+- **Booking Flow - Amadeus**
+- **Booking Flow - Flyr**
+
+El tipo de ambiente o flujos debe estar claramente indicado en la HU.
+
+Identifica explícitamente el ambiente antes de validar los criterios.
+
+---
+
+### 2. Validación de idiomas
+
+#### AMADEUS
+Si la HU aplica a **Booking Flow - Amadeus**:
+- Validar únicamente los idiomas: **es, en, pt**
+- **NO validar francés (fr)**
+
+#### FLYR
+Si la HU aplica a **Booking Flow - Flyr**:
+- Validar obligatoriamente que la HU contenga los **4 idiomas**:
+  - **es, en, pt, fr**
+
+---
+
+### 3. Diseño y funcionalidad
+
+Campo: **Descripción del diseño**
+
+Valores posibles:
+- **No aplica**
+- **N/A**
+
+Reglas de validación:
+- **"No aplica"** → El diseño **realmente no es necesario** para la HU
+- **"N/A"** → El diseño **sí debe existir** y debe validarse dentro de la HU
+  (significa que aún no se ha definido, pero es requerido)
+
+---
+
+### 4. Soportes
+
+- Los **soportes están directamente relacionados con el diseño**
+- **Si hay diseño, debe haber soporte**
+- Si no hay diseño ("No aplica"), no es obligatorio el soporte
+
+#### Formato válido del soporte:
+- Nombre del archivo o carpeta con el formato:
+  - \\\`Nombre_Apellido_DDMMYYYY\\\`
+- Ejemplo válido:
+  - \\\`Laura_Mosquera_01202026\\\`
+
+#### Formatos inválidos:
+- URLs genéricas (ej: Google Drive sin estructura clara)
+- Nombres que no cumplan el formato definido
+
+---
+
+### 5. Analítica
+
+- La HU **debe contener criterios de analítica**
+- Se debe validar la existencia de:
+  - Analítica
+  - Etiquetas de analítica
+- Este criterio es **obligatorio por defecto**
+
+---
+
+## Reglas generales:
+- Al finalizar, entrega el objeto completo usando **exactamente el schema dado**
 - No agregues campos adicionales
 - No agregues texto fuera del JSON
 `;
-
-
 
 const getSystemPrompt = (huContent: string) => {
     const prompt = `
@@ -64,16 +136,21 @@ const getSystemPrompt = (huContent: string) => {
     return prompt;
 }
 
-const getSystemPromptHUGeneration = (questionUser: string, resultAnalysis: string) => {
+const getSystemPromptHUGeneration = (questionUser: string, resultAnalysis: string, huContent: string) => {
 
     const prompt = `
         El contexto estará delimitado de la siguiente forma:
 
+        === HU_ORIGINAL ===
+        ${huContent}
+        === FIN_HU_ORIGINAL ===
+
         === CONTEXTO_ANALISIS_HU ===
         ${resultAnalysis}
-        === FIN_CONTEXTO ===
+        === FIN_CONTEXTO_ANALISIS_HU ===
 
         El contenido del contexto puede incluir, entre otros:
+        - contenido de la HU original
         - mejoras propuestas
         - riesgos identificados
         - ambigüedades detectadas

@@ -8,16 +8,17 @@ export interface dataResultAgent {
 }
 
 export interface ResultAgentPageProps {
-    data: dataResultAgent[]
+    data: dataResultAgent[],
+    huContent: string
 }
 
-export default function ResultAgentPage({ data }: ResultAgentPageProps) {
+export default function ResultAgentPage({ data, huContent }: ResultAgentPageProps) {
     return (
         <>
             <div className={cn("w-full max-w-7xl mx-auto")}>
                 <CardResult data={data} />
             </div>
-            <FloatingAIChat resultAnalysis={JSON.stringify(data)} />
+            <FloatingAIChat resultAnalysis={JSON.stringify(data)} huContent={huContent} />
         </>
     )
 }

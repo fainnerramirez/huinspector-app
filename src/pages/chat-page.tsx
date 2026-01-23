@@ -9,17 +9,19 @@ import ResultAgentPage, { type dataResultAgent } from "./result-agent";
 
 export default function ChatPage() {
 
-    const [progress, setProgress] = useState<string[]>([])
+    const [progress, setProgress] = useState<string[]>([]);
     const [analysisData, setAnalysisData] = useState<dataResultAgent[]>([]);
     const [abortController, setAbortController] = useState<AbortController | null>(null);
     const isCancelledRef = useRef(false);
     const { huState, setHUState } = useHuStore();
+    const huContentUserRef = useRef<string>("");
 
     const handleAnalyzeHU = async (huContent: string) => {
 
         try {
-            //is aborted
+
             isCancelledRef.current = false;
+            huContentUserRef.current = huContent;
             const controller = new AbortController();
             setAbortController(controller);
             setHUState("Loading")
@@ -36,7 +38,7 @@ export default function ChatPage() {
                     items: result.gaps
                 },
                 {
-                    title: "Ambiguedades",
+                    title: "Ambigüedades",
                     items: result.ambiguities
                 },
                 {
@@ -77,6 +79,7 @@ export default function ChatPage() {
         }
         setProgress([]);
         setAnalysisData([]);
+        huContentUserRef.current = "";
         setHUState("Idle");
         setAbortController(null);
     };
@@ -85,6 +88,7 @@ export default function ChatPage() {
         setHUState("Idle");
         setProgress([]);
         setAnalysisData([]);
+        huContentUserRef.current = "";
     };
 
     return (
@@ -127,7 +131,7 @@ export default function ChatPage() {
                         >
                             <ArrowLeft />
                         </IconButton>
-                        <ResultAgentPage data={analysisData} />
+                        <ResultAgentPage data={analysisData} huContent={huContentUserRef.current} />
                     </div>
                 )
             }

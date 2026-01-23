@@ -14,7 +14,7 @@ interface Message {
 }
 
 
-export default function FloatingAIChat({ resultAnalysis }: { resultAnalysis: string }) {
+export default function FloatingAIChat({ resultAnalysis, huContent }: { resultAnalysis: string, huContent: string }) {
     const [open, setOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>([
         {
@@ -50,7 +50,7 @@ export default function FloatingAIChat({ resultAnalysis }: { resultAnalysis: str
         setInputValue('');
         setLoading(true);
 
-        const response = await HUInspectorService.generateContentHU(inputValue, resultAnalysis);
+        const response = await HUInspectorService.generateContentHU(inputValue, resultAnalysis, huContent);
 
         const aiMessage: Message = {
             id: (Date.now() + 1).toString(),
