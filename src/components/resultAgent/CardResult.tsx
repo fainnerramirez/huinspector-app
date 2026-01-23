@@ -37,22 +37,22 @@ const categoryTranslations: { [key: string]: string } = {
 
 function CardResultItem(item: CardResultItemProps) {
     const priorityColor = {
-        high: 'bg-red-100 border-red-300',
-        medium: 'bg-yellow-100 border-yellow-300',
-        low: 'bg-green-100 border-green-300'
+        high: 'bg-red-100 border-red-300 dark:bg-red-950/40 dark:border-red-800',
+        medium: 'bg-yellow-100 border-yellow-300 dark:bg-yellow-950/40 dark:border-yellow-800',
+        low: 'bg-green-100 border-green-300 dark:bg-green-950/40 dark:border-green-800'
     };
 
     return (
         <div className={`border-l-4 rounded-r-lg p-3 transition-all hover:shadow-md ${priorityColor[item.priority]}`}>
-            <div className="text-left text-sm font-medium text-gray-800 mb-2">
+            <div className="text-left text-sm font-medium text-gray-800 dark:text-gray-200 mb-2">
                 {item.content}
             </div>
             <div className="flex justify-start items-center gap-2 flex-wrap">
                 <Badge
                     variant="default"
-                    className={`text-xs font-semibold ${item.priority === 'high' ? 'bg-red-600' :
-                        item.priority === 'medium' ? 'bg-yellow-600' :
-                            'bg-green-600'
+                    className={`text-xs font-semibold ${item.priority === 'high' ? 'bg-red-600 dark:bg-red-700' :
+                        item.priority === 'medium' ? 'bg-yellow-600 dark:bg-yellow-700' :
+                            'bg-green-600 dark:bg-green-700'
                         }`}
                 >
                     {priorityTranslations[item.priority]}
@@ -74,17 +74,17 @@ export default function CardResult({ data }: CardResultProps) {
                 data.map((find, idx) => (
                     <Card
                         key={idx}
-                        className={`animate-in fade-in slide-in-from-bottom-4 duration-500 shadow-lg hover:shadow-xl transition-shadow border-0 bg-gradient-to-br from-white to-gray-50 ${isLastCard(idx) ? 'col-span-2' : ''}`}
+                        className={`animate-in fade-in slide-in-from-bottom-4 duration-500 shadow-lg hover:shadow-xl transition-shadow border-0 bg-gradient-to-br from-white to-gray-50 dark:from-gray-900 dark:to-gray-950 ${isLastCard(idx) ? 'col-span-2' : ''}`}
                         style={{
                             animationDelay: `${idx * 100}ms`
                         }}
                     >
-                        <CardHeader className="border-b border-gray-100 pb-4">
+                        <CardHeader className="border-b border-gray-100 dark:border-gray-800 pb-4">
                             <div className="flex items-center gap-3">
-                                <div>
+                                <div className="text-gray-900 dark:text-gray-100">
                                     {titleIcons[find.title]}
                                 </div>
-                                <h3 className="text-xl font-bold text-gray-900">
+                                <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100">
                                     {find.title}
                                 </h3>
                             </div>
