@@ -114,7 +114,7 @@ huinspector/
 ---
 
 ## Author
-Desarrollado por: Fainner Ramirez de la hoz  
+Desarrollado por: [Fainner Ramirez de la hoz](https://faidev.vercel.app/)  
 Rol: Frontend Developer  
 Tecnologías: React, TypeScript  
 Proyecto realizado para: Avianca S.A
