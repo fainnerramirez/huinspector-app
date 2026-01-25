@@ -2,6 +2,7 @@
   "name": "huinspector",
   "private": true,
   "version": "0.0.0",
+  "author": "Fainner Ramirez de la hoz",
   "type": "module",
   "scripts": {
     "dev": "vite",

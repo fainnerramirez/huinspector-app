@@ -113,9 +113,12 @@ huinspector/
 
 ---
 
-## 👥 Equipo
+## Author
+Desarrollado por: Fainner Ramirez de la hoz  
+Rol: Frontend Developer  
+Tecnologías: React, TypeScript  
+Proyecto realizado para: Avianca S.A
 
-**Avianca Evolutivos Team**
 
 ---
 
