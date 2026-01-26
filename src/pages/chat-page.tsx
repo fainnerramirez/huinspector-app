@@ -1,4 +1,3 @@
-import { IconButton } from "@/components/animate-ui/components/buttons/icon";
 import PreviewMessageState from "@/components/chat/PreviewStateHU";
 import WelcomeChat from "@/components/chat/welcome-chat";
 import { ChatRepository } from "@/repository/chat.repository";
@@ -6,7 +5,6 @@ import { HUInspectorService } from "@/service/huInspector.service";
 import { useChatHistoryStore } from "@/store/chat-history-store";
 import { useHuStore } from "@/store/huinspector-store";
 import type { ChatHU } from "@/types/chat.types";
-import { ArrowLeft } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import ResultAgentPage, { type dataResultAgent } from "./result-agent";
 
@@ -77,7 +75,7 @@ export default function ChatPage() {
             if (!isCancelledRef.current) {
                 setAnalysisData(data);
                 setHUState("Success");
-                
+
                 try {
 
                     const chatName = generateChatName(huContent);
@@ -87,7 +85,7 @@ export default function ChatPage() {
                         analysisData: data,
                         timestamp: new Date(),
                     });
-                    
+
                     const savedChat: ChatHU = {
                         id: chatId,
                         name: chatName,
@@ -95,7 +93,7 @@ export default function ChatPage() {
                         analysisData: data,
                         timestamp: new Date(),
                     };
-                    
+
                     setCurrentChat(savedChat);
                     setCurrentChatId(chatId);
                     triggerRefresh();
@@ -173,13 +171,11 @@ export default function ChatPage() {
             {
                 huState === "Success" && (
                     <div className="w-full max-w-7xl mx-auto mt-5">
-                        <IconButton
-                            onClick={handleReset}
-                            className="cursor-pointer"
-                        >
-                            <ArrowLeft />
-                        </IconButton>
-                        <ResultAgentPage data={analysisData} huContent={huContentUserRef.current} />
+                        <ResultAgentPage
+                            data={analysisData}
+                            huContent={huContentUserRef.current}
+                            reset={handleReset}
+                        />
                     </div>
                 )
             }
