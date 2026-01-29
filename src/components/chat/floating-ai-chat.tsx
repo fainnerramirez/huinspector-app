@@ -1,6 +1,7 @@
 import { HUInspectorService } from '@/service/huInspector.service';
-import { CloseOutlined, CommentOutlined, RobotOutlined, SendOutlined } from '@ant-design/icons';
+import { CloseOutlined, CommentOutlined, SendOutlined } from '@ant-design/icons';
 import { Avatar, Button, Drawer, FloatButton, Input, Space } from 'antd';
+import { Bot } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 
@@ -109,7 +110,7 @@ export default function FloatingAIChat({ resultAnalysis, huContent }: { resultAn
             <Drawer
                 title={
                     <Space>
-                        <RobotOutlined style={{ fontSize: '20px', color: '#000000' }} />
+                        <Bot style={{ fontSize: '20px', color: '#000000' }} />
                         <span>Agente HU Inspector</span>
                     </Space>
                 }
@@ -142,7 +143,7 @@ export default function FloatingAIChat({ resultAnalysis, huContent }: { resultAn
                         >
                             {message.sender === 'ai' && (
                                 <Avatar
-                                    icon={<RobotOutlined />}
+                                    icon={<Bot />}
                                     style={{ backgroundColor: '#000000', flexShrink: 0 }}
                                 />
                             )}
@@ -179,7 +180,7 @@ export default function FloatingAIChat({ resultAnalysis, huContent }: { resultAn
                     {loading && (
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                             <Avatar
-                                icon={<RobotOutlined />}
+                                icon={<Bot />}
                                 style={{ backgroundColor: '#000000' }}
                             />
                             <div style={{
