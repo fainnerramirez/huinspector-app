@@ -4,22 +4,10 @@ import MaintenancePage from './pages/maintenance';
 //@ts-ignore
 import '@fontsource-variable/outfit';
 import { ThemeProvider } from 'next-themes';
-import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Toaster } from './components/ui/sonner';
 
 function App() {
-
-  const [showSplash, setShowSplash] = useState(true);
-  const [startAnimations, setStartAnimations] = useState(false);
-
-  const handleSplashComplete = () => {
-    setShowSplash(false);
-    // Pequeño delay para que el splash termine completamente
-    setTimeout(() => {
-      setStartAnimations(true);
-    }, 50);
-  };
 
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
