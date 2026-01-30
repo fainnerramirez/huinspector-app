@@ -1,16 +1,12 @@
 import { ConfigProvider } from 'antd';
 import './App.css';
-import HomeApp from './pages/home-app';
+import MaintenancePage from './pages/maintenance';
 //@ts-ignore
 import '@fontsource-variable/outfit';
 import { ThemeProvider } from 'next-themes';
 import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { SplashScreen } from './components/animations/splash-screen';
 import { Toaster } from './components/ui/sonner';
-import { Layout } from './layout/layout';
-import LayoutSidebar from './layout/layout-sidebar';
-import HUInspectorPage from './pages/chat-page';
 
 function App() {
 
@@ -38,6 +34,10 @@ function App() {
           <Routes>
             <Route
               path='/'
+              element={<MaintenancePage />}
+            />
+            {/* <Route
+              path='/home'
               element={
                 <>
                   {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
@@ -55,7 +55,7 @@ function App() {
                 <LayoutSidebar>
                   <HUInspectorPage />
                 </LayoutSidebar>
-              } />
+              } /> */}
           </Routes>
         </ConfigProvider>
       </BrowserRouter>
