@@ -1,16 +1,13 @@
 import { HUAnalysisSchema } from '@/schemas/huinspect.schema';
-import { AGENT_NAME, getSystemPrompt, getSystemPromptHUGeneration, INSTRUCTIONS_MODEL, INSTRUCTIONS_MODEL_HU, MODEL, MODEL_HU } from '@/utils/constants';
-import { Agent, run, setDefaultOpenAIClient } from '@openai/agents';
-import OpenAI from "openai";
+import { getSystemPrompt, getSystemPromptHUGeneration, PROMPT_INSTRUCTIONS, INSTRUCTIONS_MODEL_HU } from '@/utils/constants';
+import { GenerateContentResponse, GoogleGenAI } from "@google/genai";
 import type z from 'zod';
-
+import { zodToJsonSchema } from "zod-to-json-schema";
 export type HUAnalysisResult = z.infer<typeof HUAnalysisSchema>;
 
 export class HUInspectorRepository {
-    private static apiKey: string = import.meta.env.VITE_API_KEY_OPENAI;
-    private static openAi: OpenAI | null = null;
-    private static agent: Agent<unknown, typeof HUAnalysisSchema> | null = null;
-    private static agentHU: Agent | null = null;
+    private static apiKey: string = import.meta.env.VITE_API_KEY_GEMINI;
+    private static agent: GoogleGenAI | null = null;
 
     private static initialize() {
 
@@ -18,30 +15,31 @@ export class HUInspectorRepository {
             console.error('❌ API Key no encontrada. Asegúrate de tener VITE_API_KEY_OPENAI en tu archivo .env y reinicia el servidor.');
             throw new Error('API Key no configurada');
         }
-
-        if (!this.openAi) {
-            const config = { apiKey: this.apiKey, dangerouslyAllowBrowser: true };
-            this.openAi = new OpenAI(config);
-            setDefaultOpenAIClient(this.openAi);
-        }
-
         if (!this.agent) {
-            this.agent = new Agent({
-                name: AGENT_NAME,
-                instructions: INSTRUCTIONS_MODEL,
-                model: MODEL,
-                outputType: HUAnalysisSchema
-            });
-        }
-
-        if (!this.agentHU) {
-            this.agentHU = new Agent({
-                name: AGENT_NAME,
-                instructions: INSTRUCTIONS_MODEL_HU,
-                model: MODEL_HU,
-            });
+            this.agent = new GoogleGenAI({ apiKey: HUInspectorRepository.apiKey });
         }
     }
+
+    private static async generateContent(prompt: string, jsonResponse: boolean = true): Promise<GenerateContentResponse> {
+        const config = jsonResponse
+            ? {
+                responseMimeType: "application/json",
+                responseJsonSchema: zodToJsonSchema(HUAnalysisSchema),
+                systemInstruction: PROMPT_INSTRUCTIONS,
+            }
+            : {
+                systemInstruction: INSTRUCTIONS_MODEL_HU,
+            };
+
+        const modelResponse = await this.agent!.models.generateContent({
+            model: "gemini-3-flash-preview",
+            contents: prompt,
+            config,
+
+        });
+        return modelResponse
+    }
+
 
     static async analyzeHURun(huContent: string, signal?: AbortSignal): Promise<HUAnalysisResult> {
 
@@ -52,8 +50,9 @@ export class HUInspectorRepository {
             if (huContent.trim().length === 0) throw new Error('El contenido de la HU está vacío.');
             console.log("Iniciando análisis de HU...");
             const prompt = getSystemPrompt(huContent);
-            const result = await run(this.agent!, prompt, { signal });
-            return result.finalOutput as HUAnalysisResult;
+            const Modelresponse = await HUInspectorRepository.generateContent(prompt)
+            const result = HUAnalysisSchema.parse(JSON.parse(Modelresponse.text!));
+            return result as HUAnalysisResult;
 
         } catch (error) {
             console.error('Error analyzing HU:', error);
@@ -77,8 +76,8 @@ export class HUInspectorRepository {
             if (resultAnalysis.trim().length === 0) throw new Error('El análisis de la HU está vacío.');
             console.log("Iniciando generación de contenido para HU...");
             const prompt = getSystemPromptHUGeneration(questionUser, resultAnalysis, huContent);
-            const response = await run(this.agentHU!, prompt);
-            const generatedContent = response.finalOutput ?? "No hubo respuesta del agente.";
+            const ModelResponse = await HUInspectorRepository.generateContent(prompt, false);
+            const generatedContent = ModelResponse.text ?? "No hubo respuesta del agente.";
             return generatedContent;
         } catch (error) {
             console.error('Error generating content for HU:', error);

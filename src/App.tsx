@@ -6,6 +6,8 @@ import '@fontsource-variable/outfit';
 import { ThemeProvider } from 'next-themes';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Toaster } from './components/ui/sonner';
+import LayoutSidebar from './layout/layout-sidebar';
+import ChatPage from './pages/chat-page';
 
 function App() {
 
@@ -36,14 +38,14 @@ function App() {
                   )}
                 </>
               }
-            />
+            /> */}
             <Route
               path='/app'
               element={
                 <LayoutSidebar>
-                  <HUInspectorPage />
+                  <ChatPage />
                 </LayoutSidebar>
-              } /> */}
+              } />
           </Routes>
         </ConfigProvider>
       </BrowserRouter>
