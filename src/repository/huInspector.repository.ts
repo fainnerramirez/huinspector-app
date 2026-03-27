@@ -20,22 +20,23 @@ export class HUInspectorRepository {
         }
     }
 
-    private static async generateContent(prompt: string, jsonResponse: boolean = true): Promise<GenerateContentResponse> {
+    private static async generateContent(prompt: string, jsonResponse: boolean = true, signal?: AbortSignal): Promise<GenerateContentResponse> {
         const config = jsonResponse
             ? {
                 responseMimeType: "application/json",
                 responseJsonSchema: zodToJsonSchema(HUAnalysisSchema),
                 systemInstruction: PROMPT_INSTRUCTIONS,
+                signal
             }
             : {
                 systemInstruction: INSTRUCTIONS_MODEL_HU,
+                signal
             };
 
         const modelResponse = await this.agent!.models.generateContent({
             model: "gemini-3-flash-preview",
             contents: prompt,
-            config,
-
+            config
         });
         return modelResponse
     }
@@ -50,7 +51,7 @@ export class HUInspectorRepository {
             if (huContent.trim().length === 0) throw new Error('El contenido de la HU está vacío.');
             console.log("Iniciando análisis de HU...");
             const prompt = getSystemPrompt(huContent);
-            const Modelresponse = await HUInspectorRepository.generateContent(prompt)
+            const Modelresponse = await HUInspectorRepository.generateContent(prompt, true, signal)
             const result = HUAnalysisSchema.parse(JSON.parse(Modelresponse.text!));
             return result as HUAnalysisResult;
 
