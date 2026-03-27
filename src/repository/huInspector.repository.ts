@@ -1,5 +1,5 @@
 import { HUAnalysisSchema } from '@/schemas/huinspect.schema';
-import { getSystemPrompt, getSystemPromptHUGeneration, PROMPT_INSTRUCTIONS, INSTRUCTIONS_MODEL_HU } from '@/utils/constants';
+import { getSystemPrompt, getSystemPromptHUGeneration, INSTRUCTIONS_MODEL_HU, PROMPT_INSTRUCTIONS } from '@/utils/constants';
 import { GenerateContentResponse, GoogleGenAI } from "@google/genai";
 import type z from 'zod';
 import { zodToJsonSchema } from "zod-to-json-schema";

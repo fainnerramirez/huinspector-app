@@ -1,15 +1,28 @@
 import { ConfigProvider } from 'antd';
 import './App.css';
-import MaintenancePage from './pages/maintenance';
+import HomeApp from './pages/home-app';
 //@ts-ignore
 import '@fontsource-variable/outfit';
 import { ThemeProvider } from 'next-themes';
+import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { SplashScreen } from './components/animations/splash-screen';
 import { Toaster } from './components/ui/sonner';
+import { Layout } from './layout/layout';
 import LayoutSidebar from './layout/layout-sidebar';
-import ChatPage from './pages/chat-page';
+import HUInspectorPage from './pages/chat-page';
 
 function App() {
+
+  const [showSplash, setShowSplash] = useState(true);
+  const [startAnimations, setStartAnimations] = useState(false);
+
+  const handleSplashComplete = () => {
+    setShowSplash(false);
+    setTimeout(() => {
+      setStartAnimations(true);
+    }, 50);
+  };
 
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
@@ -24,10 +37,6 @@ function App() {
           <Routes>
             <Route
               path='/'
-              element={<MaintenancePage />}
-            />
-            {/* <Route
-              path='/home'
               element={
                 <>
                   {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
@@ -38,12 +47,12 @@ function App() {
                   )}
                 </>
               }
-            /> */}
+            />
             <Route
               path='/app'
               element={
                 <LayoutSidebar>
-                  <ChatPage />
+                  <HUInspectorPage />
                 </LayoutSidebar>
               } />
           </Routes>
