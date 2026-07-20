@@ -24,6 +24,7 @@ HuInspector es una aplicación web moderna diseñada para mejorar la calidad de 
 
 ### Core
 - **React 19.2.0** - Biblioteca de UI
+- **Shadcn UI** - libreria de componentes UI
 - **TypeScript 5.9.3** - Tipado estático
 - **Vite 7.2.4** - Build tool y dev server
 
